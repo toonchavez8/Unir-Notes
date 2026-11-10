@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
+      "LiCodeSquare",
       "LiSpool",
       "LiMaximize",
       "LiAudioWaveform",
-      "LiPresentation",
-      "LiSquircle"
+      "LiPresentation"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -93,8 +93,8 @@
     "iconColor": "#049a61"
   },
   "DSA": {
-    "iconName": "LiCodesandbox",
-    "iconColor": "#fa9e00"
+    "iconName": "LiCodeSquare",
+    "iconColor": "#c7d322"
   },
   "Khan-Acadamy": {
     "iconName": "LiSchool2",
