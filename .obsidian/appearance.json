@@ -1,5 +1,6 @@
 {
   "cssTheme": "GitHub Theme",
   "interfaceFontFamily": "Geist",
-  "enabledCssSnippets": []
+  "enabledCssSnippets": [],
+  "showRibbon": true
 }

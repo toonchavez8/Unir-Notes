@@ -105,3 +105,6 @@ The algorithm scans the array twice. Each scan is O(n), so the total time simpli
 - Update each value while scanning the array.
 - Subtract the minimum from the maximum to get the range.
 - Two passes over the array still result in O(n) time.
+  
+  
+  
