@@ -1,0 +1,100 @@
+# Actualización y entrega del portafolio de Alejandra Leyva
+
+**Revisión del 3 de diciembre de 2026** · Repositorio `alejandra-leyva-portfolio` · Rama `main`, commit `d06000e`
+
+## 1. Hallazgos y prioridades
+
+El sitio usa Next.js con App Router, React, Tailwind CSS y Prismic. Tiene rutas en español e inglés, galerías fotográficas y un formulario que envía correo con Nodemailer. El primer trabajo es proteger el formulario y la actualización de contenido, y llevar Next.js a una versión con soporte. Después conviene mejorar la experiencia móvil y transferir las cuentas con una prueba previa.
+
+| Prioridad | Hallazgo en el código | Acción recomendada |
+| --- | --- | --- |
+| Alta | `package-lock.json` fija Next.js `14.2.21`. La rama 14 quedó fuera de soporte y esa versión figura en avisos del mantenedor, entre ellos CVE-2025-29927. El middleware de este sitio se usa para idiomas. | Confirmar qué versión está publicada y actualizar a la última estable de Next.js 16. [Política de soporte](https://nextjs.org/support-policy) · [Aviso del mantenedor](https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw) |
+| Alta | `src/app/api/send-email/route.ts` desactiva la verificación del certificado SMTP y devuelve errores internos. La validación y el honeypot están en `ContactForm.tsx`, del lado del navegador. En el servidor no hay un límite de envíos. | Restablecer la verificación TLS, añadir validación y límites del lado servidor, usar un remitente autorizado y devolver errores genéricos. Hay riesgo de abuso del formulario y de que se agoten las cuotas de correo o alojamiento. [SMTP de Nodemailer](https://nodemailer.com/smtp.html) |
+| Alta | `src/app/api/revalidate/route.ts` acepta solicitudes `POST` sin verificar que lleguen de Prismic. En `src/app/slice-simulator/page.tsx`, la restricción depende de que exista una variable de entorno. | Verificar el secreto del webhook antes de invalidar la caché. Confirmar si el simulador hace falta para la edición visual y restringirlo según el entorno. [Revalidación en Next.js](https://nextjs.org/docs/app/api-reference/functions/revalidateTag) · [Previews de Prismic](https://prismic.io/docs/previews) |
+| Alta si el margen de consumo es pequeño | Según lo reportado, el CMS y el alojamiento siguen en tus cuentas. Hasta ahora el sitio no ha generado cargos, y el consumo de otros proyectos está acercando tu cuenta a su límite. | Revisar esta semana el medidor real, el alcance de la cuota, la fecha de reinicio y las alertas. Preparar el traspaso para que el alojamiento del sitio tenga sus propios límites y Alejandra controle accesos y facturación. |
+| Media | `src/middleware.ts` consulta Prismic para decidir el idioma de las peticiones que coinciden con su matcher. `SideNavClient.tsx` vuelve a pedir el menú en el navegador y asume que siempre hay un botón de contacto. | Resolver idiomas conocidos a partir de la ruta y servir el menú desde el servidor. Contemplar documentos faltantes y un menú sin botón de contacto. Así se reduce la dependencia de peticiones al CMS para navegar. |
+| Media | `PhotoGrid` ya adapta el número de columnas. Hay imágenes sin tamaños adaptados al espacio de sus tarjetas o de la galería, transiciones globales y un `lang="en"` fijo. El formulario usa placeholders como etiquetas y mezcla mensajes en español e inglés. | Ajustar imágenes, menú y tarjetas para pantallas pequeñas. Dar etiquetas visibles al formulario y hacer que el idioma de la URL determine el contenido, el menú, los mensajes y `<html lang>`. |
+
+**Alcance de la revisión.** Contrasté el código y el lockfile con las dependencias instaladas, los avisos oficiales y el registro de npm. La comprobación de TypeScript (`tsc --noEmit --incremental false`) pasó. La compilación de producción, intentada en una copia temporal, quedó pendiente porque el entorno no pudo descargar Italiana y Lato desde Google Fonts. El diseño adaptable se evaluó a nivel de código. Quedan pendientes las pruebas en navegador y la verificación del despliegue activo, sus cuotas y el correo real.
+
+## 2. Actualizar el sitio paso a paso
+
+### Paso 1. Preparar una referencia y un entorno de pruebas
+
+1. Desde el panel del alojamiento, apunta el despliegue activo, su commit, versión de Node.js, dominios, consumo, alertas y método de reversión. Registra los nombres de variables por entorno sin copiar sus valores al repositorio.
+2. Crea una rama `codex/actualizacion-portafolio` y un despliegue de prueba con el mismo runtime que planeas usar en producción. Usa un destinatario de prueba para el formulario. Coordina un entorno o un documento de prueba con Prismic antes de probar publicaciones o webhooks.
+3. Inventaría los modelos de `customtypes/`, las secciones de `src/slices/` y los documentos publicados y borradores en `es-mx` y `en-us`. Guarda una copia de los modelos en Git y documenta qué contenido puedes respaldar con tu plan. Incluye los UID, las relaciones entre documentos y los archivos multimedia críticos. Registra las rutas actuales de inicio, contacto, proyectos personales, trabajos multidisciplinarios y comisiones, incluido el detalle anidado de comisiones.
+
+### Paso 2. Proteger correo y caché
+
+1. En el formulario, valida del lado servidor el formato del correo y el tamaño de la petición y de cada campo. Activa un límite persistente de envíos en el alojamiento o en un almacenamiento compartido. Aplica el honeypot del lado servidor. Usa la cuenta autenticada como `From` y la dirección validada como `Reply-To`, con el destinatario fijado por configuración.
+2. Elimina `rejectUnauthorized: false`. Registra errores técnicos del lado servidor sin incluir secretos o el contenido del mensaje. Prueba el envío legítimo, las entradas inválidas y el límite con un buzón de prueba. [Configuración de mensajes de Nodemailer](https://nodemailer.com/message.html)
+3. Crea `PRISMIC_WEBHOOK_SECRET` solo para el servidor. Configura el mismo secreto en Prismic y valida su valor antes de revalidar. Prueba en el entorno de pruebas que los eventos autorizados de publicación y despublicación actualicen el sitio y que las solicitudes sin autorización se rechacen. Si el simulador solo se usa localmente, desactiva su acceso en producción. Si se usa para edición visual, configura el acceso conforme al flujo de preview que se adopte.
+4. Si el salto de framework tarda, publica primero los ajustes acotados de correo y webhook una vez probados y coordinados con la configuración de producción. Revisa los avisos del mantenedor para saber qué actualización intermedia de Next.js puede aplicarse mientras preparas la rama con soporte. [Avisos de seguridad de Next.js](https://github.com/vercel/next.js/security/advisories)
+5. Revisa las cabeceras del despliegue real. Si agregas una política de seguridad de contenido (CSP), pruébala primero en modo de reporte con las imágenes, la edición visual y las vistas previas de Prismic. Aplica la política en producción tras validar esos flujos. [Guía de CSP de Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
+
+### Paso 3. Actualizar Next.js, React y las dependencias
+
+1. Usa Node.js 24 LTS si el proveedor ofrece ese runtime y fija el mismo major en local, CI y alojamiento. A la fecha de la revisión, el registro devuelve Next.js `16.5.0` y React/React DOM `19.3.1` como últimas estables. Vuelve a consultar las versiones al ejecutar el trabajo. [Next.js en npm](https://registry.npmjs.org/next/latest) · [React en npm](https://registry.npmjs.org/react/latest) · [Versiones de Node.js](https://nodejs.org/en/about/previous-releases)
+2. Revisa los cambios de Next.js 14 → 15 → 16 en la misma rama de actualización. Ajusta `params` y `searchParams` asíncronos en layouts, páginas, metadatos y simulador. Revisa el paso de `middleware.ts` a `proxy.ts` y saca de ahí la consulta a Prismic si los idiomas se resuelven con la ruta. Cambia `next lint` por la CLI de ESLint y configura ESLint explícitamente. Actualiza los tipos de React y revisa los usos de `JSX.Element`. [Guía de actualización a Next.js 15](https://nextjs.org/docs/app/guides/upgrading/version-15) · [Guía de actualización a Next.js 16](https://nextjs.org/docs/app/guides/upgrading/version-16)
+3. Actualiza Nodemailer y el resto de dependencias por grupos. Comprueba que las galerías y el menú funcionen con React 19. Mantén la migración mayor de Tailwind como trabajo separado para poder atribuir los cambios visuales. Revisa si hay paquetes sin uso antes de eliminarlos.
+4. Define qué datos de Prismic conservar en caché durante la primera entrega. Prueba la publicación, la despublicación y los borradores con la versión nueva. Sustituye la llamada antigua `revalidateTag("prismic")` por la variante documentada que corresponda al plazo de actualización esperado. Si el sitio depende de que el contenido esté visible de inmediato después de publicar, prueba ese comportamiento con el webhook real en el entorno de pruebas. [API `revalidateTag`](https://nextjs.org/docs/app/api-reference/functions/revalidateTag)
+5. Valida desde una instalación limpia. Ejecuta `npm ci`, `npm run lint` con el script actualizado, `npx tsc --noEmit`, `npm run build` y `npm audit --omit=dev`. Contrasta los resultados de la auditoría con los avisos oficiales y revisa cada actualización del lockfile antes de desplegar.
+
+### Paso 4. Mejorar la experiencia móvil y la accesibilidad
+
+| Área | Ajuste | Criterio de aceptación |
+| --- | --- | --- |
+| Menú | Evitar que el botón de apertura se monte sobre el título. Revisar contraste, área táctil, foco, cierre al navegar y comportamiento si falta el botón de contacto. | El menú se usa con una mano y con teclado. Al cerrarlo, el foco vuelve al botón desde el que se abrió. |
+| Tarjetas y contenido | Usar una columna explícita como base y revisar saltos de línea, márgenes negativos y espacios en `ProjectCards` y `TwoColContent`. | Los títulos largos en ambos idiomas se leen sin recortes ni desplazamiento horizontal a 320 px. |
+| Galerías | Servir tamaños adecuados al ancho de cada columna o tarjeta. Reservar espacio con dimensiones o proporciones. Cargar las imágenes de abajo de forma diferida y dar prioridad solo a la imagen principal que realmente lo requiera. | Las galerías cargan sin saltos grandes de diseño. La vista ampliada se puede abrir y cerrar por toque y teclado. Las fotos que aportan contenido tienen texto alternativo. |
+| Contacto e idioma | Añadir etiquetas visibles, mensajes asociados a los campos y estados de envío en ambos idiomas. Resolver el cambio de idioma a partir de la URL de la traducción, incluso si el UID cambia. | Al entrar por enlace directo, recargar o volver atrás, el menú, el contenido y `<html lang>` coinciden. Los campos y errores se entienden con lector de pantalla. |
+| Movimiento y fuentes | Limitar las transiciones a los elementos que las necesitan y respetar `prefers-reduced-motion`. Medir si conviene reducir pesos o servir las fuentes desde el proyecto. | Abrir el menú o la galería no provoca movimientos en el resto de la página. La compilación es reproducible en el entorno de despliegue. |
+
+Prueba inicio, proyectos, comisiones, galería y contacto a 320, 390, 768, 1024 y 1440 px en ambos idiomas. Incluye Safari en iPhone y Chrome en Android, teclado y zoom. Compara el peso de imágenes y los tiempos de carga móvil antes y después con la misma página y condiciones. [Criterio de redistribución de WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
+
+## 3. Actualizar Prismic y seguir publicando contenido
+
+Prismic aloja el panel de edición. La actualización que te toca hacer está en el código y en el flujo de modelado. **Prismic sustituyó Slice Machine por Type Builder y la CLI**, así que la ruta recomendada es conservar el repositorio `alejandra-leyva-portfolio`, migrar sus herramientas y actualizar los SDK. [Guía oficial de migración desde Slice Machine](https://prismic.io/docs/slice-machine#migrate-to-the-type-builder)
+
+| Dependencia | Versión fijada | Última estable consultada el 3 de diciembre de 2026 |
+| --- | --- | --- |
+| `@prismicio/client` | `7.13.1` | `7.23.1` |
+| `@prismicio/next` | `1.7.1` | `3.0.0` |
+| `@prismicio/react` | `2.9.1` | `3.5.1` |
+| `slice-machine-ui` y `@slicemachine/adapter-next` | `2.11.1` y `0.3.61` | Su reemplazo es `prismic` CLI `1.32.0` con Type Builder |
+
+1. Confirma que tienes acceso al repositorio existente. Revisa los cambios de modelos pendientes en Slice Machine. Guarda los modelos locales en Git y sincroniza únicamente los cambios aprobados al entorno correspondiente antes de ejecutar la migración.
+2. Con la rama preparada, inicia sesión con tu cuenta de Prismic y ejecuta `npx prismic init` en la raíz del proyecto. Selecciona el repositorio existente y revisa el diff. El flujo oficial reemplaza `slicemachine.config.json` por `prismic.config.json`, descarga los modelos y retira Slice Machine y su adaptador. [Prismic CLI](https://prismic.io/docs/cli) · [Type Builder](https://prismic.io/docs/type-builder)
+3. Ajusta `src/prismicio.ts` a la nueva configuración. Conserva el nombre del repositorio, las rutas localizadas, el resolver anidado de comisiones y el tratamiento de previews y caché. Revisa los scripts `dev` y `slicemachine`. El simulador actualmente importa desde el adaptador retirado. Si sigue siendo necesario, migra sus imports al SDK de Next.js y valida el acceso.
+4. Instala los SDK compatibles junto al cambio de Next.js. `@prismicio/next` v3 admite Next.js 15 y 16, requiere Node.js 22 o posterior y retira el tipo `CreateClientConfig` que usa este proyecto. Sigue la guía del SDK para reemplazar ese tipo y revisa también la migración de React v2 a v3. [Guía y referencia de `@prismicio/next` v3](https://prismic.io/docs/technical-reference/prismicio-next/v3) · [Referencia de `@prismicio/react` v3](https://prismic.io/docs/technical-reference/prismicio-react/v3)
+5. Compara los modelos y tipos generados, verifica documentos publicados y borradores en ambos idiomas, y prueba preview, publicación y despublicación. Conserva los API IDs, los UID y los enlaces que consume el sitio. Prueba una publicación completa antes de activar el cambio en producción.
+
+**Uso para Alejandra.** En el panel de Prismic, abre el repositorio, entra al documento que quieres editar, selecciona español o inglés y cambia el texto, las imágenes o los enlaces. Guarda el borrador, abre la vista previa y publica cuando esté listo. Para crear un proyecto, parte del tipo correspondiente y revisa que sus enlaces queden visibles en la sección del sitio donde deba aparecer. [Guía de Prismic Page Builder](https://prismic.io/docs/create-pages)
+
+## 4. Pasar el CMS y el alojamiento a sus cuentas
+
+1. **Confirmar cuentas, control y costos.** Identifica quién controla dominio, DNS, repositorio Git, CMS, alojamiento y correo. Comprueba si ya tienes credenciales o invitaciones independientes para cada servicio. Revisa el uso en el panel y qué plan necesita Alejandra. Si el proveedor resulta ser Vercel, comprueba las condiciones del plan. Hobby se limita al uso personal no comercial, así que si el portafolio se usa para conseguir trabajo remunerado, confirma el plan aplicable antes de estimar costos. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+2. **Transferir el repositorio de Prismic.** Desde la cuenta propietaria, abre **Settings → Users → Transfer ownership**. En el plan gratuito la clienta acepta una invitación por correo. En planes de pago se selecciona al usuario y el traspaso se aplica de inmediato. Alejandra verifica el acceso y revisa **Plans & Billing**, ya que el plan y el medio de pago siguen asociados al repositorio. Mantener el mismo repositorio conserva el punto de conexión del sitio. Si ella necesita uno nuevo, trátalo como una migración de contenido y verifica modelos, documentos, borradores, archivos y enlaces antes de cambiar el CMS que usa producción. [Permisos de Prismic](https://prismic.io/docs/users) · [Migración de contenido](https://prismic.io/docs/migration)
+3. **Preparar el alojamiento de destino.** Confirma permisos y facturación en el equipo de Alejandra, acceso a Git y conexión para nuevos despliegues. Revisa `NEXT_PUBLIC_PRISMIC_ENVIRONMENT`, `PRISMIC_ACCESS_TOKEN` si aplica, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_TO`, y los secretos de webhook y preview que uses. Usa credenciales administradas en el destino cuando corresponda. Si es Vercel, revisa la transferencia nativa y qué integraciones hay que volver a conectar. Verifica por separado quién controla el registro del dominio y la zona DNS. [Transferencia de proyectos en Vercel](https://vercel.com/docs/projects/transferring-projects)
+4. **Probar antes del corte.** Valida un despliegue en la cuenta destino con acceso a CMS, rutas en ambos idiomas, imágenes, previews, publicación y correo de prueba. Durante el cambio, verifica el dominio público, HTTPS y redirecciones. Conserva el despliegue o mecanismo de reversión acordado hasta confirmar el acceso de Alejandra, una publicación del CMS y la entrega de un correo real de prueba. Evita cambiar DNS, proveedor y framework a la vez si puedes hacerlo en ventanas separadas.
+5. **Entregar el control.** Deja documentados los accesos, la facturación, las alertas y la forma de desplegar o revertir. Confirma si Alejandra quiere conservarte como colaborador. Verifica las nuevas credenciales antes de retirar las antiguas.
+
+## 5. Qué cotizar y qué incluir sin costo adicional
+
+- **Seguridad del formulario con costo.** Cotiza el refuerzo contra spam, con validación de envíos en el servidor, límites de frecuencia y ajustes en el envío de correo. Incluye pruebas para comprobar que las consultas legítimas siguen llegando. Si el volumen de spam o el consumo del alojamiento ameritan actuar antes de enero, avísale y acuerda la fecha.
+- **Actualización de la base incluida si acepta el trabajo del formulario.** Aprovecha la misma intervención para actualizar Next.js y React, con los ajustes de compatibilidad de Prismic que requiera la actualización. Incluye ese trabajo sin costo adicional en la cotización de seguridad.
+- **Mejoras opcionales con costo.** Cotiza por separado las mejoras al menú y las galerías en celular, la accesibilidad y los cambios de diseño o contenido que Alejandra quiera hacer.
+- **Migración de cuentas.** Inclúyela como partida visible en la propuesta o indícale qué parte del traspaso ya estaba incluida en el proyecto original. Distingue tu mano de obra de los posibles cargos de los proveedores y confirma ambos antes de realizar cambios.
+
+## 6. Mensaje listo para enviar a Alejandra
+
+> Hola, Alejandra. Últimamente estoy recibiendo mucho spam en el correo que recibe los mensajes de tu portafolio. Las protecciones que puse en el formulario cuando hice la página ya se quedan cortas. Te propongo reforzarlo con filtros nuevos y límites de envío para reducir el spam y comprobar que las consultas reales sigan llegando bien.
+>
+> Si te interesa, te paso una cotización por el trabajo de seguridad del formulario. Si decides hacerlo, aprovecho que ya voy a tocar el código y te incluyo sin costo adicional la actualización de la base técnica del sitio. La versión que usamos ya dejó de recibir mantenimiento. Y si quieres aprovechar para mejorar cómo se ven las galerías en el celular o hacer algún cambio de diseño o contenido, también te lo puedo cotizar por separado.
+>
+> Nos queda pendiente pasar a tus cuentas tanto Prismic, donde editas el contenido, como el servicio donde está alojada la página. Así tú tendrías el control de los accesos y del plan. Hasta ahora el sitio no ha generado cargos. El uso de mis otros proyectos está acercando mi cuenta a sus límites y prefiero organizar el traspaso con tiempo para cuidar que tu página siga disponible. Antes de moverlo te confirmaría si el servicio en tu cuenta tendría algún costo.
+>
+> Sé que vienen las fiestas, así que podemos platicarlo con calma pasando Año Nuevo. Si a ti te urge algún cambio, dime y vemos cómo adelantarlo. Si al revisar el consumo veo que algo necesita atención antes, yo te aviso.
+>
+> Que pases muy bonitas fiestas.
