@@ -791,3 +791,9 @@ Devuélveme los ajustes concretos de entrega con su archivo o sección. Usa los 
 | C4. Documentación y resultados | 2 | Qué pasó en la revisión ejecutada y dónde está la evidencia de cada resultado. |
 | C5. Organización | 1 | Cómo reproducir el entorno y localizar la suite, dependencias e informe. |
 
+
+### chat
+
+https://chatgpt.com/s/cx_6b1f7e391bcc81919f16cb0096d27733
+
+

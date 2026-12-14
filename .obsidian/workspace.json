@@ -37,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Guia-Actividad-02.md",
+                "file": "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/chat-export-acordar-flujo-interactivo.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -52,11 +52,10 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Guia-Actividad-02"
+              "title": "chat-export-acordar-flujo-interactivo"
             }
           }
         ],
-        "currentTab": 1,
         "stacked": true
       }
     ],
@@ -116,8 +115,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 414.5,
-    "collapsed": true
+    "width": 414.5
   },
   "right": {
     "id": "a25b807ad639ff42",
@@ -226,10 +224,15 @@
       "open-in-zed:Open vault in Zed": false
     }
   },
-  "active": "71db570ee4da816b",
+  "active": "c207e71074ffdba2",
   "lastOpenFiles": [
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-error-context.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/chat-export-acordar-flujo-interactivo.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Guia-Actividad-01.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/chat-export-analiza-editor-markdown.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/psuiadesoft02_act1.docx",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/chat-export-analiza-editor-markdown.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Guia-Actividad-02.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-error-context.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Documento-Inicial-Editor-Markdown.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-version-2.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-version-2.html",
@@ -248,13 +251,11 @@
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/smoke-chromium.png",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/smoke-http-servidor.log",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-18-estados-http.jsonl",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-12-validaciones.jsonl",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200036.png",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200022.png",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200006.png",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/psuiadesoft02_act2.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Conversation.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Guia-Actividad-01.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/psuiadesoft02_act1.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Prompt-01-Revision-de-requisitos.md",
     "Miguel-Chavez-CV.md",
@@ -271,9 +272,6 @@
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Actividades/Actividad-03-Pruebas-de-la-herramienta/Actividad-03-Reporte-ciberseguridad.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E38-CL06-analysis.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E37-BE07-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E37-CL05-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E36-CL04-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E36-BE06-analysis.md",
     "Untitled.canvas"
   ]
 }

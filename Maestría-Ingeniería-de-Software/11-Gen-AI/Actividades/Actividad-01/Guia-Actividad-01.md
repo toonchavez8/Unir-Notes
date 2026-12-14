@@ -261,3 +261,6 @@ Para presentar el proyecto puedes usar una descripción como «Desarrollé un ed
 ```
 $demoPassword = Read-Host "Contraseña de la demo" -MaskInput $credentialBytes = [Text.Encoding]::UTF8.GetBytes("demo:$demoPassword")[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($credentialBytes)).ToLowerInvariant()
 ```
+
+
+
