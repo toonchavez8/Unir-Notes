@@ -11,10 +11,24 @@
             "id": "c207e71074ffdba2",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-error-context.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "T-14-error-context"
             }
           },
           {
@@ -23,7 +37,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Miguel-Chavez-CV.md",
+                "file": "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Guia-Actividad-02.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -38,35 +52,12 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Miguel-Chavez-CV"
-            }
-          },
-          {
-            "id": "c67c53e785b5ef2a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "conflict-files-obsidian-git.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "conflict-files-obsidian-git"
+              "title": "Guia-Actividad-02"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1,
+        "stacked": true
       }
     ],
     "direction": "vertical"
@@ -125,7 +116,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 414.5
+    "width": 414.5,
+    "collapsed": true
   },
   "right": {
     "id": "a25b807ad639ff42",
@@ -234,17 +226,40 @@
       "open-in-zed:Open vault in Zed": false
     }
   },
-  "active": "c67c53e785b5ef2a",
+  "active": "71db570ee4da816b",
   "lastOpenFiles": [
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-error-context.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Guia-Actividad-02.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Documento-Inicial-Editor-Markdown.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-version-2.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-version-2.html",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-version-2.pdf",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-pagina-imprimible.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-17-traza.zip",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-17-estado-final.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-traza.zip",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-16-estado-final.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-15-traza.zip",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-15-estado-final.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-traza.zip",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-14-estado-final.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-13-traza.zip",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-13-estado-final.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/smoke-chromium.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/smoke-http-servidor.log",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-18-estados-http.jsonl",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/actividad-02-007770e/T-12-validaciones.jsonl",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200036.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200022.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/attachments/Pasted image 20261213200006.png",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/psuiadesoft02_act2.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Conversation.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Guia-Actividad-01.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/psuiadesoft02_act1.md",
+    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Prompt-01-Revision-de-requisitos.md",
     "Miguel-Chavez-CV.md",
     "conflict-files-obsidian-git.md",
     "StudyGuides/012-Auditoria-y-actualizacion-portafolio-Alejandra-Leyva.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Plantilla-Entregable-Actividad-02.docx",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/Guia-Actividad-02.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Prompt-01-Revision-de-requisitos.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Plantilla-Entregable-Actividad-01.docx",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Guia-Actividad-01.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/Documento-Inicial-Editor-Markdown.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/14-Optimizacion-de-algoritmos-y-evaluacion-experimental.md",
     "Maestría-Ingeniería-de-Software/11-Gen-AI/13-Herramientas-de-IA-para-pruebas-de-software.md",
     "DSA/Scrimba/Data-structures-and-algorithims/03-space-complexity.md",
@@ -253,35 +268,12 @@
     "DSA/Scrimba/Data-structures-and-algorithims/05-arrays.md",
     "DSA/Scrimba/Data-structures-and-algorithims/02-challenge.md",
     "DSA/Scrimba/Data-structures-and-algorithims/01-Big-0-notaion.md",
-    "DSA/Scrimba/Data-structures-and-algorithims",
-    "DSA/Scrimba",
-    "English_MiguelChavez_FullStack_CV.pdf",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Actividades/Actividad-03-Pruebas-de-la-herramienta/Actividad-03-Reporte-ciberseguridad.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/psuiadesoft02_act2.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-02/psuiadesoft02_act2.docx",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/psuiadesoft02_act1.md",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Actividades/Actividad-01/psuiadesoft02_act1.docx",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Books/Tema_6_Optimización_de_algoritmos_con_inteligencia_artificial_en_desarrollo.pdf",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Books/Tema_5_Generación_automática_de_tests_y_verificación_de_software.pdf",
-    "Maestría-Ingeniería-de-Software/11-Gen-AI/Books/Tema_4_Integración_de_IA_en_IDE_Asistencia_y_mejoras_en_la_escritura_de_código.pdf",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E38-CL06-analysis.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E37-BE07-analysis.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E37-CL05-analysis.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E36-CL04-analysis.md",
     "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E36-BE06-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E36-CL03-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E35-CL02-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Referance/security-evidence/E35-BE05-analysis.md",
-    "Maestría-Ingeniería-de-Software/10-Proyecto-de-Applicacion/Actividades/Actividad-04-Articulos-y-Anexos/attachments/{1E343668-8DC8-4222-B59B-3059B60CBB87}.png",
-    "Maestría-Ingeniería-de-Software/08-Admin-de-Sistemas-devops-cloud/Actividades/Actividad-02-grupal/attachments/Cloud_Archecture_Act_2.drawio.svg",
-    "Dev-Journel/Projects/images/aws-wordpress-alb-page.png",
-    "Dev-Journel/Projects/images/aws-network-resource-map.png",
-    "Dev-Journel/Projects/images/aws-rds-private-connectivity.png",
-    "Dev-Journel/Projects/images/aws-security-groups.png",
-    "Dev-Journel/Projects/images/aws-target-group-healthy.png",
-    "Dev-Journel/Projects/images/aws-asg-recovery-targets.png",
-    "Dev-Journel/Projects/images/aws-academy-wordpress-architecture.svg",
-    "Maestría-Ingeniería-de-Software/08-Admin-de-Sistemas-devops-cloud/Actividades/Actividad-02-grupal/attachments/Pasted image 20260701001412.png",
     "Untitled.canvas"
   ]
 }

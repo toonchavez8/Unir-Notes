@@ -428,13 +428,13 @@ Pulsa Ctrl+C en esta terminal al terminar para cerrar Next.
 
 La corrida completa aprobó T-15 y T-17. T-13 y T-16 agotaron el tiempo de preparación en esa corrida y pasaron al repetirlos. T-14 se detuvo en el selector del aviso después del `503` simulado. [Salida de la corrida completa](attachments/actividad-02-007770e/playwright-local.log) · [Salida de la repetición de T-13 y T-16](attachments/actividad-02-007770e/playwright-retry-sibling.log).
 
-| Caso | Evidencia |
-| --- | --- |
-| T-13 · Modos del editor y resaltado | [Captura de la repetición](attachments/actividad-02-007770e/T-13-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-13-traza.zip) |
-| T-14 · Guardado y rechazo | [Traza del fallo](attachments/actividad-02-007770e/T-14-traza.zip) · [Contexto del selector](attachments/actividad-02-007770e/T-14-error-context.md) · [Consulta posterior de SQLite](attachments/actividad-02-007770e/t14-sqlite-final.json) |
-| T-15 · Cancelar y confirmar borrado | [Captura final](attachments/actividad-02-007770e/T-15-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-15-traza.zip) |
-| T-16 · Historial y exportaciones | [Captura final](attachments/actividad-02-007770e/T-16-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-16-traza.zip) · [HTML](attachments/actividad-02-007770e/T-16-version-2.html) · [Markdown](attachments/actividad-02-007770e/T-16-version-2.md) · [PDF generado por Chromium](attachments/actividad-02-007770e/T-16-version-2.pdf) |
-| T-17 · Respuestas de vista previa fuera de orden | [Captura final](attachments/actividad-02-007770e/T-17-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-17-traza.zip) |
+| Caso                                             | Evidencia                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T-13 · Modos del editor y resaltado              | [Captura de la repetición](attachments/actividad-02-007770e/T-13-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-13-traza.zip)                                                                                                                                                                                                         |
+| T-14 · Guardado y rechazo                        | [Traza del fallo](attachments/actividad-02-007770e/T-14-traza.zip) · [Contexto del selector](attachments/actividad-02-007770e/T-14-error-context.md) · [Consulta posterior de SQLite](attachments/actividad-02-007770e/t14-sqlite-final.json)                                                                                                                  |
+| T-15 · Cancelar y confirmar borrado              | [Captura final](attachments/actividad-02-007770e/T-15-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-15-traza.zip)                                                                                                                                                                                                                             |
+| T-16 · Historial y exportaciones                 | [Captura final](attachments/actividad-02-007770e/T-16-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-16-traza.zip) · [HTML](attachments/actividad-02-007770e/T-16-version-2.html) · [Markdown](attachments/actividad-02-007770e/T-16-version-2.md) · [PDF generado por Chromium](attachments/actividad-02-007770e/T-16-version-2.pdf) |
+| T-17 · Respuestas de vista previa fuera de orden | [Captura final](attachments/actividad-02-007770e/T-17-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-17-traza.zip)                                                                                                                                                                                                                             |
 
 En T-14, la captura recoge el borrador, los cambios pendientes y el aviso de rechazo. La consulta posterior confirmó el título y el cuerpo guardados, con las revisiones `3, 2, 1`. La aserción de edición tras el rechazo sigue pendiente.
 
@@ -516,6 +516,14 @@ Acota el selector al aviso esperado por su rol y su texto, y comprueba que se ve
 Devuélveme el archivo completo. Yo repetiré npm run test:playwright:editor -- --grep "T-14 guarda" y, si llega al final, correré npm run test:playwright. Si aparece otro fallo, conservaré esa traza y te pasaré la aserción que se detuvo.
 ~~~
 
+
+Preparé las dos pruebas contra el renderizador real:
+
+- [T-05](F:/07_Projects/unir-gen-ai-actividad/tests/unit/markdown-format.test.cjs) comprueba encabezado, lista, enlaces HTTP/HTTPS, resaltado JavaScript y código de lenguaje desconocido.
+- [T-06](F:/07_Projects/unir-gen-ai-actividad/tests/unit/markdown-policy.test.cjs) comprueba HTML literal y destinos no permitidos.
+
+Ajusté Jest para transformar las dependencias ESM con el compilador ya instalado.
+
 ## Paso 11. Repite las pruebas en la revisión de entrega
 
 Registra la revisión que ejecutes después de aplicar cambios. Corre cada grupo por separado para obtener las cuatro salidas aunque falle un caso. `test:all` encadena comandos con `&&` y deja fuera el grupo independiente de autenticación.
@@ -527,6 +535,196 @@ npm run test:http:auth
 npm run test:playwright
 ```
 
+
+```bash
+  unir-gen-ai-actividad  testing  export TEST_APP_TEMP_ROOT='F:/07_Projects/.unir-actividad-02-tmp'
+
+npm run test:all
+
+> unir-gen-ai-actividad@0.1.0 test:all
+> npm run test:jest && npm run test:http && npm run test:http:auth && npm run test:playwright
+
+> unir-gen-ai-actividad@0.1.0 test:jest
+> jest --config jest.config.cjs --runInBand
+
+ PASS  tests/unit/markdown-format.test.cjs
+ PASS  tests/unit/runner-smoke.test.cjs
+ PASS  tests/unit/markdown-policy.test.cjs
+
+Test Suites: 3 passed, 3 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.413 s, estimated 1 s
+Ran all test suites.
+
+> unir-gen-ai-actividad@0.1.0 test:http
+> node --test --test-concurrency=1 tests/integration/http-smoke.test.cjs tests/integration/documents.test.cjs tests/integration/revisions.test.cjs tests/integration/preview-export.test.cjs tests/integration/folders-links.test.cjs
+
+[t-01-ae4b8f14] copy-project start
+[t-01-ae4b8f14] copy-project end 482ms
+[t-01-ae4b8f14] copy-dependencies start
+[t-01-ae4b8f14] copy-dependencies end 184357ms
+[t-01-ae4b8f14] migrations start
+[t-01-ae4b8f14] migrations end 1394ms
+[t-01-ae4b8f14] next-process start
+[t-01-ae4b8f14] first-http start
+[t-01-ae4b8f14] first-http end 21723ms
+[t-02-7cd34af6] copy-project start
+[t-02-7cd34af6] copy-project end 1943ms
+[t-02-7cd34af6] copy-dependencies start
+[t-02-7cd34af6] copy-dependencies end 246044ms
+[t-02-7cd34af6] migrations start
+[t-02-7cd34af6] migrations end 2648ms
+[t-02-7cd34af6] next-process start
+[t-02-7cd34af6] first-http start
+✔ T-01 crea, lista y abre A y B por sus propios IDs (211034.1892ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-01-ae4b8f14
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-01-ae4b8f14\project\editor.db
+[t-02-7cd34af6] first-http end 28459ms
+[t-02-7cd34af6] migrations start
+[t-02-7cd34af6] migrations end 490ms
+[t-02-7cd34af6] next-process start
+[t-02-7cd34af6] first-http start
+[t-02-7cd34af6] first-http end 3456ms
+[t-03-aee3da48] copy-project start
+[t-03-aee3da48] copy-project end 4129ms
+[t-03-aee3da48] copy-dependencies start
+[t-03-aee3da48] copy-dependencies end 176475ms
+[t-03-aee3da48] migrations start
+[t-03-aee3da48] migrations end 1314ms
+[t-03-aee3da48] next-process start
+[t-03-aee3da48] first-http start
+✔ T-02 recupera título y Markdown en un segundo proceso con la misma SQLite (287523.7579ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-02-7cd34af6
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-02-7cd34af6\project\editor.db
+ℹ Procesos consecutivos 34372 y 35624; SQLite F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-02-7cd34af6\project\editor.db
+[t-03-aee3da48] first-http end 21357ms
+[t-04-d2fa07de] copy-project start
+[t-04-d2fa07de] copy-project end 833ms
+[t-04-d2fa07de] copy-dependencies start
+[t-04-d2fa07de] copy-dependencies end 249282ms
+[t-04-d2fa07de] migrations start
+[t-04-d2fa07de] migrations end 1434ms
+[t-04-d2fa07de] next-process start
+[t-04-d2fa07de] first-http start
+✔ T-03 rechaza títulos vacíos y de espacios y conserva datos e historial (206787.1253ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-03-aee3da48
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-03-aee3da48\project\editor.db
+[t-04-d2fa07de] first-http end 21975ms
+✔ T-04 borra B, todas sus revisiones y sus vínculos, y conserva A, C y A → C (279508.9722ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-04-d2fa07de
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-04-d2fa07de\project\editor.db
+[t-10-de2aac9f] copy-project start
+[t-10-de2aac9f] copy-project end 2790ms
+[t-10-de2aac9f] copy-dependencies start
+[t-10-de2aac9f] copy-dependencies end 202652ms
+[t-10-de2aac9f] migrations start
+[t-10-de2aac9f] migrations end 1155ms
+[t-10-de2aac9f] next-process start
+[t-10-de2aac9f] first-http start
+[t-10-de2aac9f] first-http end 21478ms
+[t-10-de2aac9f] migrations start
+[t-10-de2aac9f] migrations end 524ms
+[t-10-de2aac9f] next-process start
+[t-10-de2aac9f] first-http start
+[t-10-de2aac9f] first-http end 3620ms
+[t-11-cadbc821] copy-project start
+[t-11-cadbc821] copy-project end 479ms
+[t-11-cadbc821] copy-dependencies start
+[t-11-cadbc821] copy-dependencies end 198905ms
+[t-11-cadbc821] migrations start
+[t-11-cadbc821] migrations end 1528ms
+[t-11-cadbc821] next-process start
+[t-11-cadbc821] first-http start
+✔ T-10 persiste folderId en Apuntes y lo devuelve a null (240047.2083ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-10-de2aac9f
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-10-de2aac9f\project\editor.db
+[t-11-cadbc821] first-http end 21087ms
+[t-12-8c0ef32d] copy-project start
+[t-12-8c0ef32d] copy-project end 2089ms
+[t-12-8c0ef32d] copy-dependencies start
+[t-12-8c0ef32d] copy-dependencies end 225209ms
+[t-12-8c0ef32d] migrations start
+[t-12-8c0ef32d] migrations end 1298ms
+[t-12-8c0ef32d] next-process start
+[t-12-8c0ef32d] first-http start
+✔ T-11 mantiene A → B por ID tras renombrar y quita solo ese vínculo (228302.9449ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-11-cadbc821
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-11-cadbc821\project\editor.db
+[t-12-8c0ef32d] first-http end 23396ms
+✔ T-12 rechaza duplicado, autorreferencia y destino inexistente sin alterar A → B (260558.7232ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-12-8c0ef32d
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-12-8c0ef32d\project\editor.db
+[http-smoke-2b99f0a4] copy-project start
+[http-smoke-2b99f0a4] copy-project end 5553ms
+[http-smoke-2b99f0a4] copy-dependencies start
+[http-smoke-2b99f0a4] copy-dependencies end 192148ms
+[http-smoke-2b99f0a4] migrations start
+[http-smoke-2b99f0a4] migrations end 1297ms
+[http-smoke-2b99f0a4] next-process start
+[http-smoke-2b99f0a4] first-http start
+[http-smoke-2b99f0a4] first-http end 22949ms
+✔ Next responde en loopback y consulta la SQLite aislada (223460.0011ms)
+[t-07-7a21e0cc] copy-project start
+[t-07-7a21e0cc] copy-project end 482ms
+[t-07-7a21e0cc] copy-dependencies start
+[t-07-7a21e0cc] copy-dependencies end 213899ms
+[t-07-7a21e0cc] migrations start
+[t-07-7a21e0cc] migrations end 1220ms
+[t-07-7a21e0cc] next-process start
+[t-07-7a21e0cc] first-http start
+[t-07-7a21e0cc] first-http end 28161ms
+[t-08-9afdfea4] copy-project start
+[t-08-9afdfea4] copy-project end 1223ms
+[t-08-9afdfea4] copy-dependencies start
+[t-08-9afdfea4] copy-dependencies end 246343ms
+[t-08-9afdfea4] migrations start
+[t-08-9afdfea4] migrations end 1279ms
+[t-08-9afdfea4] next-process start
+[t-08-9afdfea4] first-http start
+✔ T-07 POST /api/preview representa el borrador y conserva documento e historial (248959.1624ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-07-7a21e0cc
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-07-7a21e0cc\project\editor.db
+[t-08-9afdfea4] first-http end 22556ms
+✔ T-08 GET export HTML descarga Versión 2 y excluye el borrador sin guardar (280522.8448ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-08-9afdfea4
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-08-9afdfea4\project\editor.db
+ℹ HTML descargado: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-08-9afdfea4\downloads\version-2.html
+[t-09a-5da56ce7] copy-project start
+[t-09a-5da56ce7] copy-project end 1536ms
+[t-09a-5da56ce7] copy-dependencies start
+[t-09a-5da56ce7] copy-dependencies end 209191ms
+[t-09a-5da56ce7] migrations start
+[t-09a-5da56ce7] migrations end 1222ms
+[t-09a-5da56ce7] next-process start
+[t-09a-5da56ce7] first-http start
+[t-09a-5da56ce7] first-http end 21511ms
+[t-09b-6da47286] copy-project start
+[t-09b-6da47286] copy-project end 653ms
+[t-09b-6da47286] copy-dependencies start
+[t-09b-6da47286] copy-dependencies end 224911ms
+[t-09b-6da47286] migrations start
+[t-09b-6da47286] migrations end 1200ms
+[t-09b-6da47286] next-process start
+[t-09b-6da47286] first-http start
+✔ T-09a registra revisión inicial y agrega una por cambio de cuerpo o solo título (237130.5666ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09a-5da56ce7
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-09a-5da56ce7\project\editor.db
+[t-09b-6da47286] first-http end 21018ms
+✔ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (251757.8736ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09b-6da47286
+ℹ SQLite: F:\07_Projects\.unir-actividad-02-tmp\unir-gen-ai-actividad-test-runs\t-09b-6da47286\project\editor.db
+ℹ PUT idéntico: antes={"count":4,"latestVersion":4} después={"count":4,"latestVersion":4}
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2956319.**3838**
+
+```
 ### Prompt 11 · Cruza la línea base y la repetición
 
 ~~~text

@@ -49,8 +49,7 @@ Para iniciar con el alcance del editor ya redactado, usa [el primer prompt listo
 
 ~~~text
 Trabajaremos por mensajes en modo chat. Yo apruebo cada paso, proporciono
-el contexto, copio el código generado y ejecuto los comandos. No uses modo
-agente ni edites archivos o ejecutes comandos por tu cuenta.
+el contexto dentro del ide, copio el código generado y ejecuto los comandos. No uses modo agente solo pudes editer archivos en modo interactivo parra qwuer le de aprove. no ejecutes comandos por tu cuenta.
 
 Usa los archivos y requisitos que te comparto. Si falta una decisión que
 afecte al comportamiento, pregunta antes de generar código. Cuando pida
@@ -246,3 +245,19 @@ Para presentar el proyecto puedes usar una descripción como «Desarrollé un ed
 | C3. Calidad y funcionalidad | 2,5 | La versión entregada arranca y los flujos esenciales se pueden repetir. Las figuras muestran la aplicación en uso y los resultados de cada comprobación. |
 | C4. Documentación y análisis crítico | 2 | Es posible seguir una iteración desde el síntoma o la decisión hasta la verificación. Las conclusiones explican qué resolviste, qué aprendiste y dónde acaba la validación. |
 | C5. Organización | 1 | Se abren el PDF y el código. Las dependencias, el arranque o enlace y la versión están localizables. |
+
+
+
+![[Pasted image 20261212115747.png]] ![[Pasted image 20261212120151.png]]
+
+
+ ![[Pasted image 20261212200041.png]] ![[Pasted image 20261212212835.png]] ![[Pasted image 20261212213616.png]]
+![[Pasted image 20261212215129.png]]
+
+![[Pasted image 20261212221511.png]]
+![[Pasted image 20261212222655.png]]
+
+
+```
+$demoPassword = Read-Host "Contraseña de la demo" -MaskInput $credentialBytes = [Text.Encoding]::UTF8.GetBytes("demo:$demoPassword")[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($credentialBytes)).ToLowerInvariant()
+```
