@@ -1,0 +1,12 @@
+{
+  "run": "E-05",
+  "command": "npm run test:all",
+  "branch": "testing",
+  "commit": "0ee53a971d3aadec8bd89037dc9100b653f7a745",
+  "startedUtc": "2026-12-14T17:39:28.5778729+00:00",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "playwright": "Version 1.66.0",
+  "databaseSandbox": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos"
+}

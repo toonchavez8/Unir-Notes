@@ -1,0 +1,10 @@
+{
+  "run": "E-05",
+  "branch": "testing",
+  "commit": "0ee53a971d3aadec8bd89037dc9100b653f7a745",
+  "command": "npm run test:all",
+  "startedUtc": "2026-12-14T17:39:28.5778729+00:00",
+  "finishedUtc": "2026-12-14T17:58:23.3429464+00:00",
+  "durationSeconds": 1134.8,
+  "exitCode": 0
+}

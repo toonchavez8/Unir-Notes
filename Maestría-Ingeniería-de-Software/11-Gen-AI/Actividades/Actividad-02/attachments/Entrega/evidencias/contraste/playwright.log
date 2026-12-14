@@ -1,0 +1,154 @@
+
+> unir-gen-ai-actividad@0.1.0 test:playwright
+> playwright test --config playwright.config.cjs --output artifacts/activity-02-run-007770e/playwright-local-results
+
+
+Running 6 tests using 1 worker
+
+(node:14696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-13] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-13-fc2c4d94\project\editor.db
+[T-13] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-13-fc2c4d94
+  x  1 tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado (7.0s)
+(node:45784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-14] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-14-d036a330\project\editor.db
+[T-14] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-14-d036a330
+  x  2 tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo (6.3s)
+(node:41336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-15] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-15-60fedb19\project\editor.db
+[T-15] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-15-60fedb19
+  ok 3 tests\playwright\editor-flows.spec.cjs:94:1 › T-15 cancelar conserva B y confirmar elimina solo B (6.2s)
+[T-17] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-17-12422ea8\project\editor.db
+[T-17] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-17-12422ea8
+  ok 4 tests\playwright\editor-flows.spec.cjs:123:1 › T-17 la respuesta del primer borrador llega al final y se conserva el segundo (7.7s)
+  ok 5 tests\playwright\editor-smoke.spec.cjs:4:1 › Chromium abre el editor local aislado (2.5m)
+(node:38336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-16] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-16-471f1e90\project\editor.db
+[T-16] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-16-471f1e90
+  x  6 tests\playwright\history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada (4.4s)
+
+
+  1) tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado 
+
+    Fixture "app" timeout of 180000ms exceeded during setup.
+
+       at fixtures.cjs:6
+
+      4 | const { createIsolatedAppServer } = require("../support/isolated-app-server.cjs");
+      5 |
+    > 6 | const test = base.extend({
+        |                   ^
+      7 |   app: [async ({ page }, use, testInfo) => {
+      8 |     const caseId = testInfo.title.match(/^T-\d+/)?.[0] ?? "SMOKE";
+      9 |     const app = createIsolatedAppServer({ label: caseId.toLowerCase() });
+        at F:\07_Projects\unir-gen-ai-actividad\tests\playwright\fixtures.cjs:6:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-13-alterna--cd5de-or-con-JavaScript-resaltado\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-13-alterna--cd5de-or-con-JavaScript-resaltado\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-13-alterna--cd5de-or-con-JavaScript-resaltado\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-13-alterna--cd5de-or-con-JavaScript-resaltado\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-13-alterna--cd5de-or-con-JavaScript-resaltado\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "T-14 · rechazo controlado del guardado"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="fixed bottom-5 right-5 z-[80] flex max-w-[calc(100vw-2.5rem)] items-center gap-4 rounded-md border border-destructive/60 bg-card px-4 py-3 text-sm shadow-xl">…</div> aka getByText('T-14 · rechazo controlado del')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 15000ms
+      - waiting for getByRole('alert')
+
+
+      78 |     await bodyInput(page).press("Control+s");
+      79 |     expect((await rejected).status()).toBe(503);
+    > 80 |     await expect(page.getByRole("alert")).toContainText("T-14 · rechazo controlado del guardado");
+         |                                           ^
+      81 |     await expect(bodyInput(page)).toBeEnabled();
+      82 |     await expect(bodyInput(page)).toHaveValue(draftBody);
+      83 |     await expect(titleInput(page)).toHaveValue(draftTitle);
+        at F:\07_Projects\unir-gen-ai-actividad\tests\playwright\editor-flows.spec.cjs:80:43
+
+    attachment #1: T-14-entorno (application/json) ─────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\attachments\T-14-entorno-bc510cc46f94748dcfad9b47eeebc6f062f790b4.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: T-14-estado-final (image/png) ───────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\attachments\T-14-estado-final-e3f60ee6f26e790372650713f8e739ab8549f96b.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: video (video/webm) ──────────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\activity-02-run-007770e\playwright-local-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\playwright\history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada 
+
+    Fixture "app" timeout of 180000ms exceeded during setup.
+
+       at fixtures.cjs:6
+
+      4 | const { createIsolatedAppServer } = require("../support/isolated-app-server.cjs");
+      5 |
+    > 6 | const test = base.extend({
+        |                   ^
+      7 |   app: [async ({ page }, use, testInfo) => {
+      8 |     const caseId = testInfo.title.match(/^T-\d+/)?.[0] ?? "SMOKE";
+      9 |     const app = createIsolatedAppServer({ label: caseId.toLowerCase() });
+        at F:\07_Projects\unir-gen-ai-actividad\tests\playwright\fixtures.cjs:6:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\history-exports-T-16-consu-de4ad-y-PDF-de-la-última-guardada\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\history-exports-T-16-consu-de4ad-y-PDF-de-la-última-guardada\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\activity-02-run-007770e\playwright-local-results\history-exports-T-16-consu-de4ad-y-PDF-de-la-última-guardada\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\activity-02-run-007770e\playwright-local-results\history-exports-T-16-consu-de4ad-y-PDF-de-la-última-guardada\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\activity-02-run-007770e\playwright-local-results\history-exports-T-16-consu-de4ad-y-PDF-de-la-última-guardada\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado 
+    tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo 
+    tests\playwright\history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada 
+  3 passed (15.4m)

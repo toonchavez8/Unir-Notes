@@ -1,0 +1,22 @@
+{
+  "run": "E-05",
+  "branch": "testing",
+  "command": "npm run test:all",
+  "startedUtc": "2026-12-14T17:39:28.5778729+00:00",
+  "finishedUtc": "2026-12-14T17:58:23.3429464+00:00",
+  "durationSeconds": 1134.8,
+  "exitCode": 0,
+  "entorno": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "playwright": "Version 1.66.0"
+  },
+  "pruebas": {
+    "jest": 3,
+    "http": 12,
+    "autenticacion": 1,
+    "playwright": 5,
+    "total": 21
+  }
+}

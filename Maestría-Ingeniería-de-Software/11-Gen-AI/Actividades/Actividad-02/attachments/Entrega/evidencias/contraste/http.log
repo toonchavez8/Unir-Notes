@@ -1,0 +1,79 @@
+
+> unir-gen-ai-actividad@0.1.0 test:http
+> node --test --test-concurrency=1 tests/integration/http-smoke.test.cjs tests/integration/documents.test.cjs tests/integration/revisions.test.cjs tests/integration/preview-export.test.cjs tests/integration/folders-links.test.cjs
+
+✔ T-01 crea, lista y abre A y B por sus propios IDs (200911.8667ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-01-37a3a260
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-01-37a3a260\project\editor.db
+✔ T-02 recupera título y Markdown en un segundo proceso con la misma SQLite (123799.8372ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-02-67988a33
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-02-67988a33\project\editor.db
+ℹ Procesos consecutivos 23324 y 24808; SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-02-67988a33\project\editor.db
+✔ T-03 rechaza títulos vacíos y de espacios y conserva datos e historial (114229.0183ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-03-75532f6d
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-03-75532f6d\project\editor.db
+✔ T-04 borra B, todas sus revisiones y sus vínculos, y conserva A, C y A → C (112855.5267ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-04-a5179c9b
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-04-a5179c9b\project\editor.db
+✔ T-10 persiste folderId en Apuntes y lo devuelve a null (160493.9696ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-10-f8c8d9dc
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-10-f8c8d9dc\project\editor.db
+✔ T-11 mantiene A → B por ID tras renombrar y quita solo ese vínculo (194572.2818ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-11-e238a606
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-11-e238a606\project\editor.db
+✔ T-12 rechaza duplicado, autorreferencia y destino inexistente sin alterar A → B (145007.6073ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-12-55d47df6
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-12-55d47df6\project\editor.db
+✖ Next responde en loopback y consulta la SQLite aislada (127025.0339ms)
+✔ T-07 POST /api/preview representa el borrador y conserva documento e historial (145196.2306ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-07-9937dcdc
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-07-9937dcdc\project\editor.db
+✔ T-08 GET export HTML descarga Versión 2 y excluye el borrador sin guardar (153277.0447ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-08-d1932537
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-08-d1932537\project\editor.db
+ℹ HTML descargado: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-08-d1932537\downloads\version-2.html
+✔ T-09a registra revisión inicial y agrega una por cambio de cuerpo o solo título (137777.7153ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09a-81291992
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-09a-81291992\project\editor.db
+✖ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (142773.3225ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09b-3b475e4e
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-09b-3b475e4e\project\editor.db
+ℹ PUT idéntico: antes={"count":4,"latestVersion":4} después={"count":5,"latestVersion":5}
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1759249.833
+
+✖ failing tests:
+
+test at tests\integration\http-smoke.test.cjs:6:1
+✖ Next responde en loopback y consulta la SQLite aislada (127025.0339ms)
+  'test timed out after 120000ms'
+
+test at tests\integration\revisions.test.cjs:62:1
+✖ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (142773.3225ms)
+  AssertionError [ERR_ASSERTION]: Un PUT idéntico debe conservar el total de revisiones y su última versión.
+  + actual - expected
+  
+    {
+  +   count: 5,
+  +   latestVersion: 5
+  -   count: 4,
+  -   latestVersion: 4
+    }
+  
+      at TestContext.<anonymous> (F:\07_Projects\unir-gen-ai-actividad\tests\integration\revisions.test.cjs:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { count: 5, latestVersion: 5 },
+    expected: { count: 4, latestVersion: 4 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

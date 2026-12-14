@@ -1,0 +1,144 @@
+{
+  "preparedStatus": 503,
+  "observedStatus": 503,
+  "before": {
+    "document": {
+      "id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+      "title": "T-14 · Versión 2",
+      "body": "# Versión 2 guardada con Control+S",
+      "folderId": null,
+      "createdAt": "2026-12-14T17:54:22.300Z",
+      "updatedAt": "2026-12-14T17:54:25.436Z"
+    },
+    "storedDocument": {
+      "id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+      "title": "T-14 · Versión 2",
+      "body": "# Versión 2 guardada con Control+S",
+      "created_at": 1797270862300,
+      "updated_at": 1797270865436,
+      "folder_id": null
+    },
+    "history": [
+      {
+        "id": 3,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 3,
+        "title": "T-14 · Versión 2",
+        "body": "# Versión 2 guardada con Control+S",
+        "createdAt": "2026-12-14T17:54:25.436Z"
+      },
+      {
+        "id": 2,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 2,
+        "title": "T-14 · Versión 1",
+        "body": "# Versión 1 guardada con botón",
+        "createdAt": "2026-12-14T17:54:25.117Z"
+      },
+      {
+        "id": 1,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 1,
+        "title": "Sin título 1",
+        "body": "",
+        "createdAt": "2026-12-14T17:54:22.300Z"
+      }
+    ],
+    "revisions": [
+      {
+        "id": 1,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 1,
+        "title": "Sin título 1",
+        "body": "",
+        "created_at": 1797270862300
+      },
+      {
+        "id": 2,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 2,
+        "title": "T-14 · Versión 1",
+        "body": "# Versión 1 guardada con botón",
+        "created_at": 1797270865117
+      },
+      {
+        "id": 3,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 3,
+        "title": "T-14 · Versión 2",
+        "body": "# Versión 2 guardada con Control+S",
+        "created_at": 1797270865436
+      }
+    ]
+  },
+  "after": {
+    "document": {
+      "id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+      "title": "T-14 · Versión 2",
+      "body": "# Versión 2 guardada con Control+S",
+      "folderId": null,
+      "createdAt": "2026-12-14T17:54:22.300Z",
+      "updatedAt": "2026-12-14T17:54:25.436Z"
+    },
+    "storedDocument": {
+      "id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+      "title": "T-14 · Versión 2",
+      "body": "# Versión 2 guardada con Control+S",
+      "created_at": 1797270862300,
+      "updated_at": 1797270865436,
+      "folder_id": null
+    },
+    "history": [
+      {
+        "id": 3,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 3,
+        "title": "T-14 · Versión 2",
+        "body": "# Versión 2 guardada con Control+S",
+        "createdAt": "2026-12-14T17:54:25.436Z"
+      },
+      {
+        "id": 2,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 2,
+        "title": "T-14 · Versión 1",
+        "body": "# Versión 1 guardada con botón",
+        "createdAt": "2026-12-14T17:54:25.117Z"
+      },
+      {
+        "id": 1,
+        "documentId": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 1,
+        "title": "Sin título 1",
+        "body": "",
+        "createdAt": "2026-12-14T17:54:22.300Z"
+      }
+    ],
+    "revisions": [
+      {
+        "id": 1,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 1,
+        "title": "Sin título 1",
+        "body": "",
+        "created_at": 1797270862300
+      },
+      {
+        "id": 2,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 2,
+        "title": "T-14 · Versión 1",
+        "body": "# Versión 1 guardada con botón",
+        "created_at": 1797270865117
+      },
+      {
+        "id": 3,
+        "document_id": "61c7766e-8f75-4528-8cf5-f8bb202745bd",
+        "version": 3,
+        "title": "T-14 · Versión 2",
+        "body": "# Versión 2 guardada con Control+S",
+        "created_at": 1797270865436
+      }
+    ]
+  }
+}

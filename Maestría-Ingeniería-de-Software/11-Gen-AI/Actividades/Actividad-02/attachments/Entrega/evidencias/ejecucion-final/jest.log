@@ -1,0 +1,10 @@
+> unir-gen-ai-actividad@0.1.0 test:jest
+> jest --config jest.config.cjs --runInBand
+
+
+Test Suites: 3 passed, 3 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.323 s
+Ran all test suites.
+

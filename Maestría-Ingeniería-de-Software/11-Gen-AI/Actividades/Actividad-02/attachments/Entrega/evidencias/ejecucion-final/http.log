@@ -1,0 +1,167 @@
+> unir-gen-ai-actividad@0.1.0 test:http
+> node --test --test-concurrency=1 tests/integration/http-smoke.test.cjs tests/integration/documents.test.cjs tests/integration/revisions.test.cjs tests/integration/preview-export.test.cjs tests/integration/folders-links.test.cjs
+
+[t-01-cde47aa8] copy-project start
+[t-01-cde47aa8] copy-project end 217ms
+[t-01-cde47aa8] copy-dependencies start
+[t-01-cde47aa8] copy-dependencies end 27490ms
+[t-01-cde47aa8] migrations start
+[t-01-cde47aa8] migrations end 5361ms
+[t-01-cde47aa8] next-process start
+[t-01-cde47aa8] first-http start
+[t-01-cde47aa8] first-http end 49039ms
+[t-02-63d3b147] copy-project start
+[t-02-63d3b147] copy-project end 197ms
+[t-02-63d3b147] copy-dependencies start
+[t-02-63d3b147] copy-dependencies end 26045ms
+[t-02-63d3b147] migrations start
+[t-02-63d3b147] migrations end 2541ms
+[t-02-63d3b147] next-process start
+[t-02-63d3b147] first-http start
+✔ T-01 crea, lista y abre A y B por sus propios IDs (87279.3358ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-01-cde47aa8
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-01-cde47aa8\project\editor.db
+[t-02-63d3b147] first-http end 29995ms
+[t-02-63d3b147] migrations start
+[t-02-63d3b147] migrations end 814ms
+[t-02-63d3b147] next-process start
+[t-02-63d3b147] first-http start
+[t-02-63d3b147] first-http end 4148ms
+[t-03-8147a485] copy-project start
+[t-03-8147a485] copy-project end 151ms
+[t-03-8147a485] copy-dependencies start
+[t-03-8147a485] copy-dependencies end 19654ms
+[t-03-8147a485] migrations start
+[t-03-8147a485] migrations end 3628ms
+[t-03-8147a485] next-process start
+[t-03-8147a485] first-http start
+✔ T-02 recupera título y Markdown en un segundo proceso con la misma SQLite (68457.2904ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-02-63d3b147
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-02-63d3b147\project\editor.db
+ℹ Procesos consecutivos 85660 y 82100; SQLite C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-02-63d3b147\project\editor.db
+[t-03-8147a485] first-http end 30315ms
+[t-04-a272ee3f] copy-project start
+[t-04-a272ee3f] copy-project end 120ms
+[t-04-a272ee3f] copy-dependencies start
+[t-04-a272ee3f] copy-dependencies end 16713ms
+[t-04-a272ee3f] migrations start
+[t-04-a272ee3f] migrations end 2628ms
+[t-04-a272ee3f] next-process start
+[t-04-a272ee3f] first-http start
+✔ T-03 rechaza títulos vacíos y de espacios y conserva datos e historial (57421.7196ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-03-8147a485
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-03-8147a485\project\editor.db
+[t-04-a272ee3f] first-http end 31087ms
+✔ T-04 borra B, todas sus revisiones y sus vínculos, y conserva A, C y A → C (57122.5402ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-04-a272ee3f
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-04-a272ee3f\project\editor.db
+[t-10-2c979987] copy-project start
+[t-10-2c979987] copy-project end 158ms
+[t-10-2c979987] copy-dependencies start
+[t-10-2c979987] copy-dependencies end 20491ms
+[t-10-2c979987] migrations start
+[t-10-2c979987] migrations end 2256ms
+[t-10-2c979987] next-process start
+[t-10-2c979987] first-http start
+[t-10-2c979987] first-http end 27756ms
+[t-10-2c979987] migrations start
+[t-10-2c979987] migrations end 470ms
+[t-10-2c979987] next-process start
+[t-10-2c979987] first-http start
+[t-10-2c979987] first-http end 1337ms
+[t-11-03e6e524] copy-project start
+[t-11-03e6e524] copy-project end 109ms
+[t-11-03e6e524] copy-dependencies start
+[t-11-03e6e524] copy-dependencies end 18922ms
+[t-11-03e6e524] migrations start
+[t-11-03e6e524] migrations end 2377ms
+[t-11-03e6e524] next-process start
+[t-11-03e6e524] first-http start
+✔ T-10 persiste folderId en Apuntes y lo devuelve a null (60005.5718ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-10-2c979987
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-10-2c979987\project\editor.db
+[t-11-03e6e524] first-http end 28848ms
+[t-12-66bba9ca] copy-project start
+[t-12-66bba9ca] copy-project end 145ms
+[t-12-66bba9ca] copy-dependencies start
+[t-12-66bba9ca] copy-dependencies end 17744ms
+[t-12-66bba9ca] migrations start
+[t-12-66bba9ca] migrations end 2096ms
+[t-12-66bba9ca] next-process start
+[t-12-66bba9ca] first-http start
+✔ T-11 mantiene A → B por ID tras renombrar y quita solo ese vínculo (56658.2133ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-11-03e6e524
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-11-03e6e524\project\editor.db
+[t-12-66bba9ca] first-http end 27591ms
+✔ T-12 rechaza duplicado, autorreferencia y destino inexistente sin alterar A → B (53496.0777ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-12-66bba9ca
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-12-66bba9ca\project\editor.db
+[http-smoke-f13283e2] copy-project start
+[http-smoke-f13283e2] copy-project end 105ms
+[http-smoke-f13283e2] copy-dependencies start
+[http-smoke-f13283e2] copy-dependencies end 16888ms
+[http-smoke-f13283e2] migrations start
+[http-smoke-f13283e2] migrations end 2161ms
+[http-smoke-f13283e2] next-process start
+[http-smoke-f13283e2] first-http start
+[http-smoke-f13283e2] first-http end 27293ms
+✔ Next responde en loopback y consulta la SQLite aislada (47494.1451ms)
+[t-07-996b50d3] copy-project start
+[t-07-996b50d3] copy-project end 103ms
+[t-07-996b50d3] copy-dependencies start
+[t-07-996b50d3] copy-dependencies end 18690ms
+[t-07-996b50d3] migrations start
+[t-07-996b50d3] migrations end 2132ms
+[t-07-996b50d3] next-process start
+[t-07-996b50d3] first-http start
+[t-07-996b50d3] first-http end 26644ms
+[t-08-a6c19aca] copy-project start
+[t-08-a6c19aca] copy-project end 100ms
+[t-08-a6c19aca] copy-dependencies start
+[t-08-a6c19aca] copy-dependencies end 18738ms
+[t-08-a6c19aca] migrations start
+[t-08-a6c19aca] migrations end 2137ms
+[t-08-a6c19aca] next-process start
+[t-08-a6c19aca] first-http start
+✔ T-07 POST /api/preview representa el borrador y conserva documento e historial (52666.3978ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-07-996b50d3
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-07-996b50d3\project\editor.db
+[t-08-a6c19aca] first-http end 28515ms
+✔ T-08 GET export HTML descarga Versión 2 y excluye el borrador sin guardar (55250.4313ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-08-a6c19aca
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-08-a6c19aca\project\editor.db
+ℹ HTML descargado: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-08-a6c19aca\downloads\version-2.html
+[t-09a-d27b326d] copy-project start
+[t-09a-d27b326d] copy-project end 101ms
+[t-09a-d27b326d] copy-dependencies start
+[t-09a-d27b326d] copy-dependencies end 17259ms
+[t-09a-d27b326d] migrations start
+[t-09a-d27b326d] migrations end 2212ms
+[t-09a-d27b326d] next-process start
+[t-09a-d27b326d] first-http start
+[t-09a-d27b326d] first-http end 26368ms
+[t-09b-0c42ef1e] copy-project start
+[t-09b-0c42ef1e] copy-project end 117ms
+[t-09b-0c42ef1e] copy-dependencies start
+[t-09b-0c42ef1e] copy-dependencies end 17869ms
+[t-09b-0c42ef1e] migrations start
+[t-09b-0c42ef1e] migrations end 2088ms
+[t-09b-0c42ef1e] next-process start
+[t-09b-0c42ef1e] first-http start
+✔ T-09a registra revisión inicial y agrega una por cambio de cuerpo o solo título (49305.675ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-09a-d27b326d
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-09a-d27b326d\project\editor.db
+[t-09b-0c42ef1e] first-http end 26108ms
+✔ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (49576.7845ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-09b-0c42ef1e
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-09b-0c42ef1e\project\editor.db
+ℹ PUT idéntico: antes={"count":4,"latestVersion":4} después={"count":4,"latestVersion":4}
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695458.1696
+

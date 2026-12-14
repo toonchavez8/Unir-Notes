@@ -1,0 +1,16 @@
+{
+  "runId": "t-18-auth-6f03600e",
+  "temporaryRunDirectory": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos\\unir-gen-ai-actividad-test-runs\\t-18-auth-6f03600e",
+  "projectDirectory": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos\\unir-gen-ai-actividad-test-runs\\t-18-auth-6f03600e\\project",
+  "databasePath": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos\\unir-gen-ai-actividad-test-runs\\t-18-auth-6f03600e\\project\\editor.db",
+  "logPath": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\testing\\artifacts\\test-runs\\t-18-auth-6f03600e\\server.log",
+  "startupPath": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\testing\\artifacts\\test-runs\\t-18-auth-6f03600e\\startup.jsonl",
+  "startupTimeoutMs": 120000,
+  "turbopackRoot": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos\\unir-gen-ai-actividad-test-runs\\t-18-auth-6f03600e\\project",
+  "dependencyDirectory": "C:\\Users\\desarrollador5\\AppData\\Local\\Temp\\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\\casos\\unir-gen-ai-actividad-test-runs\\t-18-auth-6f03600e\\project\\node_modules",
+  "nodeVersion": "v24.22.3",
+  "libuvVersion": "1.52.1",
+  "railwayEnvironmentVariablesRemoved": true,
+  "dotenvFilesCopied": false,
+  "localAuthenticationEnabled": true
+}

@@ -1,0 +1,24 @@
+> unir-gen-ai-actividad@0.1.0 test:http:auth
+> node --test tests/auth/http-auth.test.cjs
+
+[t-18-auth-6f03600e] copy-project start
+[t-18-auth-6f03600e] copy-project end 103ms
+[t-18-auth-6f03600e] copy-dependencies start
+[t-18-auth-6f03600e] copy-dependencies end 20869ms
+[t-18-auth-6f03600e] migrations start
+[t-18-auth-6f03600e] migrations end 2158ms
+[t-18-auth-6f03600e] next-process start
+[t-18-auth-6f03600e] first-http start
+[t-18-auth-6f03600e] first-http end 29194ms
+✔ T-18 autentica editor y API con una credencial local ficticia (53807.4446ms)
+ℹ Artefactos: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-18-auth-6f03600e
+ℹ SQLite: C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-18-auth-6f03600e\project\editor.db
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53900.6404
+

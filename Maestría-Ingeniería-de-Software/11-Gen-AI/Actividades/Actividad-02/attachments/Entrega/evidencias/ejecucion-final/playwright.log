@@ -1,0 +1,68 @@
+> unir-gen-ai-actividad@0.1.0 test:playwright
+> playwright test --config playwright.config.cjs
+
+
+Running 5 tests using 1 worker
+
+(node:88488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-13] SQLite C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-13-42067c56\project\editor.db
+[T-13] Logs C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-13-42067c56
+[t-13-42067c56] copy-project start
+[t-13-42067c56] copy-project end 164ms
+[t-13-42067c56] copy-dependencies start
+[t-13-42067c56] copy-dependencies end 24751ms
+[t-13-42067c56] migrations start
+[t-13-42067c56] migrations end 1941ms
+[t-13-42067c56] next-process start
+[t-13-42067c56] first-http start
+[t-13-42067c56] first-http end 31137ms
+  ok 1 tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado (8.2s)
+[T-14] SQLite C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-14-3d10e15f\project\editor.db
+[T-14] Logs C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-14-3d10e15f
+[t-14-3d10e15f] copy-project start
+[t-14-3d10e15f] copy-project end 179ms
+[t-14-3d10e15f] copy-dependencies start
+[t-14-3d10e15f] copy-dependencies end 26412ms
+[t-14-3d10e15f] migrations start
+[t-14-3d10e15f] migrations end 2132ms
+[t-14-3d10e15f] next-process start
+[t-14-3d10e15f] first-http start
+[t-14-3d10e15f] first-http end 28524ms
+  ok 2 tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo (9.8s)
+[T-15] SQLite C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-15-30382630\project\editor.db
+[T-15] Logs C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-15-30382630
+[t-15-30382630] copy-project start
+[t-15-30382630] copy-project end 175ms
+[t-15-30382630] copy-dependencies start
+[t-15-30382630] copy-dependencies end 26323ms
+[t-15-30382630] migrations start
+[t-15-30382630] migrations end 2654ms
+[t-15-30382630] next-process start
+[t-15-30382630] first-http start
+[t-15-30382630] first-http end 35718ms
+  ok 3 tests\playwright\editor-flows.spec.cjs:112:1 › T-15 cancelar conserva B y confirmar elimina solo B (8.8s)
+[T-17] SQLite C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\casos\unir-gen-ai-actividad-test-runs\t-17-3cf9f324\project\editor.db
+[T-17] Logs C:\Users\desarrollador5\AppData\Local\Temp\unir-act02-e05-57dc686147ba4b9081f1ba05be3e7e40\testing\artifacts\test-runs\t-17-3cf9f324
+[t-17-3cf9f324] copy-project start
+[t-17-3cf9f324] copy-project end 156ms
+[t-17-3cf9f324] copy-dependencies start
+[t-17-3cf9f324] copy-dependencies end 26912ms
+[t-17-3cf9f324] migrations start
+[t-17-3cf9f324] migrations end 3035ms
+[t-17-3cf9f324] next-process start
+[t-17-3cf9f324] first-http start
+[t-17-3cf9f324] first-http end 40232ms
+  ok 4 tests\playwright\editor-flows.spec.cjs:141:1 › T-17 la respuesta del primer borrador llega al final y se conserva el segundo (9.6s)
+[playwright-editor-smoke-57c1f458] copy-project start
+[playwright-editor-smoke-57c1f458] copy-project end 242ms
+[playwright-editor-smoke-57c1f458] copy-dependencies start
+[playwright-editor-smoke-57c1f458] copy-dependencies end 28730ms
+[playwright-editor-smoke-57c1f458] migrations start
+[playwright-editor-smoke-57c1f458] migrations end 1324ms
+[playwright-editor-smoke-57c1f458] next-process start
+[playwright-editor-smoke-57c1f458] first-http start
+[playwright-editor-smoke-57c1f458] first-http end 45751ms
+  ok 5 tests\playwright\editor-smoke.spec.cjs:4:1 › Chromium abre el editor local aislado (1.3m)
+
+  5 passed (6.2m)

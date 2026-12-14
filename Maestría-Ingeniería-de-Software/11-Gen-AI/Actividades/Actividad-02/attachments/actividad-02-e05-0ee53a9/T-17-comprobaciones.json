@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "phase": "server-response",
+      "requestId": 7,
+      "markdown": "# Primer borrador retrasado\n\nEste resultado debe descartarse."
+    },
+    {
+      "phase": "server-response",
+      "requestId": 9,
+      "markdown": "# Segundo borrador vigente\n\nEste resultado debe permanecer."
+    },
+    {
+      "phase": "released-to-browser",
+      "requestId": 9
+    },
+    {
+      "phase": "released-to-browser",
+      "requestId": 7
+    }
+  ],
+  "routeError": null
+}

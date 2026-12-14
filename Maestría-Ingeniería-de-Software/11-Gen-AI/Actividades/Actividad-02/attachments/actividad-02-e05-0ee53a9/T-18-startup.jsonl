@@ -1,0 +1,9 @@
+{"recordedAt":"2026-12-14T17:51:15.162Z","phase":"copy-project","event":"start"}
+{"recordedAt":"2026-12-14T17:51:15.265Z","phase":"copy-project","event":"end","elapsedMs":103}
+{"recordedAt":"2026-12-14T17:51:15.266Z","phase":"copy-dependencies","event":"start"}
+{"recordedAt":"2026-12-14T17:51:36.135Z","phase":"copy-dependencies","event":"end","elapsedMs":20869}
+{"recordedAt":"2026-12-14T17:51:36.138Z","phase":"migrations","event":"start"}
+{"recordedAt":"2026-12-14T17:51:38.296Z","phase":"migrations","event":"end","elapsedMs":2158}
+{"recordedAt":"2026-12-14T17:51:38.327Z","phase":"next-process","event":"start","pid":51564,"port":49298}
+{"recordedAt":"2026-12-14T17:51:38.328Z","phase":"first-http","event":"start","url":"http://127.0.0.1:49298/"}
+{"recordedAt":"2026-12-14T17:52:07.522Z","phase":"first-http","event":"end","elapsedMs":29194,"attempts":39,"status":200}

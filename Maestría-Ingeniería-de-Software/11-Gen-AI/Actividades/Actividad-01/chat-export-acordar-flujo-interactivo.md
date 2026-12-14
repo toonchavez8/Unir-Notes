@@ -164,17 +164,11 @@ La primera versión será local y para una sola persona. La exportación PDF, el
 \
 
 | Capa | Elección | Uso |
-
 | --- | --- | --- |
-
 | Aplicación web | **Next.js con App Router y TypeScript** | Organizar las páginas y alojar la interfaz y la API en el mismo proyecto. Los paneles y el borrador viven en componentes interactivos del editor. |
-
 | Interfaz | **Tailwind CSS y shadcn/ui** | Construir la biblioteca y el editor con paneles, botones, pestañas, diálogos de confirmación e indicadores de guardado. |
-
 | Backend propuesto | **Route Handlers de Next.js con runtime Node.js** | Exponer las operaciones de documentos, carpetas, vínculos, revisiones, vista previa y exportación. Separar la lógica de datos y renderizado en módulos de servidor que puedan probarse por separado. |
-
 | Persistencia propuesta | **SQLite con Drizzle ORM y better-sqlite3** | Guardar los datos en un archivo local, versionar el esquema mediante migraciones y configurar una ruta de base temporal para las pruebas. |
-
 | Conversión Markdown | **Renderizador compartido en el servidor** | Usar remark y rehype como propuesta para convertir Markdown, filtrar el HTML generado y compartir las reglas entre la vista previa y la descarga. |
 \
 
@@ -192,19 +186,12 @@ La combinación de Tailwind CSS y shadcn/ui se usará para los componentes de la
 \
 
 | Decisión | Comportamiento esperado |
-
 | --- | --- |
-
 | Guardado explícito | «Guardar» y Ctrl+S o Cmd+S usan la misma operación. Al intentar abrir otra nota con cambios pendientes, el usuario puede guardar, descartar o seguir editando. Si falla el guardado, el texto sigue disponible en el editor. |
-
 | Vista previa | Se actualiza después de una pausa breve al escribir. Renderiza el borrador y mantiene intactos el documento guardado y el historial. Una respuesta atrasada no reemplaza una vista previa más reciente. |
-
 | Exportación | Descarga el título y el contenido formateado de la última versión guardada. La interfaz indica qué versión se exportará cuando hay cambios pendientes. |
-
 | Revisiones | Crear una nota registra la revisión inicial. Un guardado que modifica el título o el Markdown produce una revisión adicional en la misma transacción. Guardar lo mismo, previsualizar o exportar conserva el historial. |
-
 | Carpetas y vínculos | Una nota pertenece a una carpeta plana o a «Sin carpeta». Cada nota tiene un ID estable y cada vínculo dirigido apunta al ID de su destino. |
-
 | Borrado | Al confirmar, se elimina el documento, su historial y las relaciones que apuntan a él o que parten de él. Las demás notas permanecen accesibles. |
 \
 
@@ -216,25 +203,15 @@ El guardado explícito da al usuario un punto claro para persistir cambios y vin
 \
 
 | ID | Funcionalidad | Criterio de aceptación |
-
 | --- | --- | --- |
-
 | RF-01 | Crear, listar y abrir | Dados dos documentos con títulos y cuerpos distintos, ambos aparecen en la biblioteca y abrir cada ID muestra su propio contenido guardado. |
-
 | RF-02 | Renombrar y guardar | Al editar aparece el estado de cambios pendientes. Tras guardar con el botón o el atajo y reabrir con la misma base, se conservan título y Markdown. Los títulos vacíos o de solo espacios se rechazan. Después de un rechazo, el borrador sigue editable y el último guardado conserva sus datos. |
-
 | RF-03 | Eliminar con confirmación | Cancelar conserva la nota. Confirmar elimina la nota, sus revisiones y vínculos. Al volver a abrir la app, el ID eliminado sigue inaccesible y los demás documentos están disponibles. |
-
 | RF-04 | Alternar vistas | El usuario puede elegir solo edición, vista dividida o vista previa completa. Al volver al editor se conserva el borrador y el documento activo. |
-
 | RF-05 | Previsualizar con formato | Un borrador con encabezado, lista, enlace HTTP o HTTPS y bloque de código se muestra formateado. Hay resaltado para al menos un lenguaje acordado. El HTML escrito en el Markdown se muestra como texto y los destinos fuera de la política quedan sin enlace activo. La previsualización conserva el estado guardado y el historial. |
-
 | RF-06 | Exportar HTML | Con una versión guardada y un borrador distinto, la descarga contiene el título y el HTML de la versión guardada. El archivo se puede abrir por separado en el navegador. |
-
 | RF-07 | Consultar revisiones | Crear el documento produce la revisión inicial. Guardar un cambio real aumenta el número una vez. Un guardado idéntico lo conserva. Al abrir una revisión anterior, se muestran número, fecha, título y cuerpo en modo lectura. |
-
 | RF-08 | Usar carpetas | Se puede crear «Apuntes», mover una nota, filtrarla por carpeta y devolverla a «Sin carpeta». La ubicación se conserva al recargar. |
-
 | RF-09 | Vincular documentos | Se puede agregar y quitar A → B. El vínculo abre B correctamente tras recargar o renombrar B. Se rechazan duplicados, vínculos de una nota consigo misma y destinos inexistentes. |
 \
 
@@ -243,15 +220,10 @@ El guardado explícito da al usuario un punto claro para persistir cambios y vin
 \
 
 | Incremento | Trabajo | Evidencia prevista |
-
 | --- | --- | --- |
-
 | 1 | Biblioteca, CRUD, guardado básico y persistencia | Crear dos notas, guardar, reiniciar con la misma base y comprobar el borrado con confirmación |
-
 | 2 | Modos del editor, vista previa, formato y atajo | Previsualizar un borrador, cambiar de modo sin perderlo y guardarlo con el teclado |
-
 | 3 | Exportación e historial | Consultar una revisión anterior y descargar la última guardada mientras hay un borrador diferente |
-
 | 4 | Carpetas y vínculos | Mover una nota y comprobar que un vínculo sigue funcionando tras renombrar su destino |
 \
 
@@ -363,18 +335,19 @@ Estas recomendaciones de versiones para el entorno son comandos. Veme generando 
 
 Ejecuta estos comandos desde la carpeta raíz del proyecto, en PowerShell. Fijan versiones exactas en package.json y actualizan el package-lock.json.
 
-powershell
+```powershell
 npm install --save-exact next@16.5.1 drizzle-orm@0.45.4 better-sqlite3@13.2.0
-powershell
+```
+```powershell
 npm install --save-dev --save-exact drizzle-kit@0.31.11 @types/better-sqlite3
-
+```
 better-sqlite3 incluye SQLite 3.54.1; no necesitas instalar SQLite por separado.
 
 Cuando terminen, puedes comprobar las versiones instaladas con:
 
-powershell
+```powershell
 npm ls next drizzle-orm drizzle-kit better-sqlite3
-
+```
 Si algún comando da error, compárteme la salida antes de continuar. Cuando me confirmes que el entorno quedó actualizado, seguimos con RF-01.
 
 ---
@@ -411,18 +384,19 @@ Ya tienes Next.js 16.5.1 fijado, junto con React y React DOM 19.3.1. Por eso, qu
 
 Desde la raíz del proyecto, ejecuta:
 
-powershell
+```powershell
 npm install --save-exact drizzle-orm@0.45.4 better-sqlite3@13.2.0
-powershell
+```
+```powershell
 npm install --save-dev --save-exact drizzle-kit@0.31.11 @types/better-sqlite3
-
+```
 La carpeta .next es generada por Next.js; estos comandos actualizan las dependencias y el lockfile, y no indican por sí mismos que debas borrarla.
 
 Resultado esperado, aún no ejecutado: package.json incluirá Drizzle ORM y better-sqlite3 como dependencias, y Drizzle Kit y sus tipos como dependencias de desarrollo. Cuando termines, puedes confirmar el resultado con:
 
-powershell
+```powershell
 npm ls next react react-dom drizzle-orm drizzle-kit better-sqlite3
-
+```
 Avísame si aparece algún error o cuando confirmes que terminó la actualización; entonces seguimos con RF-01.
 
 ---
@@ -542,7 +516,9 @@ Voy a limitar esta entrega a RF-01: crear notas con un título inicial real «Si
 El proyecto ya tiene las dependencias necesarias. No edité archivos ni ejecuté instalaciones o pruebas. Copia estos archivos nuevos o reemplaza los indicados.
 
 src/lib/db/schema.ts — nuevo
-TypeScript
+
+
+```typescript
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const documents = sqliteTable("documents", {
@@ -554,8 +530,9 @@ export const documents = sqliteTable("documents", {
 });
 
 export type Document = typeof documents.$inferSelect;
+```
 src/lib/db/index.ts — nuevo
-TypeScript
+```typescript
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import * as schema from "./schema";
@@ -565,8 +542,9 @@ sqlite.pragma("journal_mode = WAL");
 sqlite.pragma("foreign_keys = ON");
 
 export const db = drizzle(sqlite, { schema });
+```
 drizzle.config.ts — nuevo
-TypeScript
+```typescript
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({
@@ -577,8 +555,9 @@ export default defineConfig({
     url: "./editor.db",
   },
 });
+```
 src/app/api/documents/route.ts — nuevo
-TypeScript
+```typescript
 import { randomUUID } from "node:crypto";
 import { asc, desc } from "drizzle-orm";
 import { NextResponse } from "next/server";
@@ -639,8 +618,9 @@ export async function POST() {
 
   return NextResponse.json(createdDocument, { status: 201 });
 }
+```
 src/app/api/documents/[id]/route.ts — nuevo
-TypeScript
+```typescript
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -669,8 +649,9 @@ export async function GET(
 
   return NextResponse.json(document);
 }
+```
 src/app/page.tsx — reemplazar completo
-TypeScript
+```typescript
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -964,6 +945,7 @@ export default function Home() {
     </main>
   );
 }
+```
 src/app/globals.css — reemplazar completo
 CSS
 @import "tailwindcss";
@@ -1473,7 +1455,9 @@ textarea:focus-visible {
   }
 }
 src/app/layout.tsx — reemplazar completo
-TypeScript
+
+
+```typescript
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -1503,15 +1487,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+```
 Migración inicial
-
 Después de copiar los archivos, genera y aplica la migración con estos comandos desde la raíz del proyecto:
 
-powershell
+```powershell
 npx drizzle-kit generate --name initial_documents
-powershell
+```
+```powershell
 npx drizzle-kit migrate
-
+```
 La base se crea como editor.db en la raíz. Añade editor.db y editor.db-shm y editor.db-wal al .gitignore para mantener la base local fuera del repositorio.
 
 Resultado esperado: RF-01 permite crear notas con títulos únicos Sin título N, verlas en la biblioteca y abrir cada una por su ID. La más recientemente creada queda arriba y las demás aparecen alfabéticamente. La vista inicial es dividida. La edición y el guardado permanecen pendientes para RF-02; por ello el botón de guardar está deshabilitado en esta entrega.
@@ -1773,9 +1758,9 @@ Resizable de shadcn/ui
 
 Como acordamos que tú ejecutas los comandos, añade el componente Base al proyecto desde la raíz con:
 
-powershell
+```powershell
 npx shadcn@latest add resizable --base base
-
+```
 Después revisaré el archivo generado, sustituiré cualquier icono de otra biblioteca por React Icons y conectaré los paneles a RF-04. No ejecuté el comando ni modifiqué archivos en este paso.
 
 ---
@@ -1835,8 +1820,9 @@ La vista previa todavía muestra el Markdown sin renderizar; el renderizado corr
 
 ## User
 
-Plain text
  Quiero completar el RF-05 Ya instalé `markdown-it` 15.0.3 y quiero usarlo como motor del renderizado en el servidor.
+
+
 
 Por ahora, `src/app/page.tsx` mantiene el borrador en `draftBody` y se lo pasa a `src/components/editor/editor-workspace.tsx`. El panel `PreviewPane` muestra ese contenido en un `<pre>`. Integra la vista formateada en los modos dividido y de vista previa completa. Conserva el borrador al cambiar de modo.
 
@@ -1904,14 +1890,16 @@ Dependencias
 
 package.json ya muestra highlight.js 11.12.0 y markdown-it 15.0.3. Faltan sanitize-html y sus tipos; cuando quieras, corre:
 
-powershell
+```powershell
 npm install sanitize-html
-npm install -D @types/sanitize-html
-Nota de ejemplo
 
+npm install -D @types/sanitize-html
+```
+Nota de ejemplo
 Pega este contenido en el editor:
 
-Markdown
+````markdown
+
 
 # Vista previa de RF-05
 
@@ -1939,20 +1927,18 @@ function saludar(nombre) {
 
 saludar("Ana");
 ```
-
 ```js
 const total = 2 + 3;
+
 console.log(total);
 ```
-
 ## Lenguaje desconocido
 
 ```lenguaje-desconocido
 <mensaje>Esto debe permanecer como código de texto</mensaje> & literal
 ```
-
+````
 Resultados esperados: encabezados y lista con formato; enlaces HTTP/HTTPS activos y abiertos en otra pestaña; correo y ruta relativa como texto sin enlace; HTML manual visible literalmente; bloques javascript y js resaltados; y el bloque de lenguaje desconocido como código legible, sin interpretar sus etiquetas.
-
 Pasos de comprobación
 Instala las dependencias indicadas y ejecuta la app.
 Pega la nota y espera la pausa breve. Luego escribe varias líneas rápidamente: debe aparecer la versión final del borrador.
@@ -2131,10 +2117,11 @@ document.ts.
 
 El esquema de Drizzle ya está actualizado en código, pero falta generar y aplicar la migración antes de iniciar la app. Corre estos comandos en el proyecto:
 
-powershell
+```powershell
 npx drizzle-kit generate
-npx drizzle-kit migrate
 
+npx drizzle-kit migrate
+```
 Luego puedes comprobarlo creando una nota, guardándola varias veces —incluido un guardado sin cambios—, recorriendo las revisiones y cargando una anterior como borrador. Aún no ejecuté migraciones, build ni pruebas; esos resultados quedan pendientes de tu ejecución. Por ahora las revisiones guardan título y cuerpo; la captura de carpetas y vínculos se ampliará cuando trabajemos RF-08 y RF-09.
 
 ---
@@ -2297,10 +2284,11 @@ toast de errores
 
 Migración que te toca ejecutar desde la raíz del proyecto en PowerShell:
 
-powershell
+```powershell
 npx drizzle-kit generate
-npx drizzle-kit migrate
 
+npx drizzle-kit migrate
+```
 La migración esperada agrega la tabla de carpetas y el campo nullable folder_id; las notas existentes quedan en «Sin carpeta». No he ejecutado la migración, el build ni pruebas. Por tanto, el funcionamiento descrito es esperado por el código y aún falta que lo confirmes en la aplicación.
 
 Después de migrar, comprueba crear una carpeta y una subcarpeta, mover una nota y recargar, filtrar por carpeta, mover una carpeta y borrar una carpeta con contenido. También verifica que intentar mover una carpeta dentro de sí misma o de una descendiente muestre un error y no cambie la ubicación.
@@ -2365,10 +2353,11 @@ API de movimiento de notas.
 
 Para aplicar la migración desde la raíz del proyecto, ejecuta en PowerShell:
 
-powershell
+```powershell
 npx drizzle-kit generate
-npx drizzle-kit migrate
 
+npx drizzle-kit migrate
+```
 Espero que, después de migrar y abrir la app, puedas crear carpetas anidadas, mover notas con drag and drop y conservar sus ubicaciones al recargar. Aún no he ejecutado migraciones, build ni pruebas; falta que confirmes esos resultados en tu entorno.
 
 ---
@@ -2469,7 +2458,9 @@ La nota vinculada se abre por su ID, así que renombrarla no rompe el vínculo. 
 
 Archivos completos
 src/lib/db/schema.ts
-TypeScript
+
+
+```typescript
 import { foreignKey, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const folders = sqliteTable(
@@ -2533,8 +2524,9 @@ export type Document = typeof documents.$inferSelect;
 export type Folder = typeof folders.$inferSelect;
 export type DocumentLink = typeof documentLinks.$inferSelect;
 export type DocumentRevision = typeof documentRevisions.$inferSelect;
+```
 src/types/document.ts
-TypeScript
+```typescript
 export type DocumentItem = {
   id: string;
   title: string;
@@ -2570,8 +2562,9 @@ export type DocumentRevision = {
   body: string;
   createdAt: string;
 };
+```
 src/app/api/documents/[id]/links/route.ts
-TypeScript
+```typescript
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -2642,8 +2635,9 @@ export async function POST(request: Request, context: DocumentLinksRouteContext)
 
   return NextResponse.json(result, { status: 201 });
 }
+```
 src/app/api/documents/[id]/backlinks/route.ts
-TypeScript
+```typescript
 import { asc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -2675,8 +2669,9 @@ export async function GET(_request: Request, context: BacklinksRouteContext) {
     headers: { "Cache-Control": "no-store" },
   });
 }
+```
 src/app/api/documents/[id]/backlinks/[sourceId]/route.ts
-TypeScript
+```typescript
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -2697,8 +2692,9 @@ export async function DELETE(_request: Request, context: BacklinkRouteContext) {
 
   return new Response(null, { status: 204 });
 }
+```
 src/components/editor/document-links-panel.tsx
-TypeScript
+```typescript
 "use client";
 
 import { useEffect, useState } from "react";
@@ -2923,8 +2919,9 @@ export function DocumentLinksPanel({
     </section>
   );
 }
+```
 src/components/editor/document-library.tsx
-TypeScript
+```typescript
 "use client";
 
 import { useMemo, useState } from "react";
@@ -3375,14 +3372,14 @@ export function DocumentLibrary({
     </ResizablePanel>
   );
 }
+```
 Migración
-
 Desde la raíz del proyecto, ejecuta tú en PowerShell:
-
-powershell
+```
+```powershell
 npx drizzle-kit generate
 npx drizzle-kit migrate
-
+```
 La migración esperada crea document_links con clave primaria compuesta por source_id y target_id, y borra las relaciones si se elimina cualquiera de sus notas. No he ejecutado estos comandos, el build ni pruebas.
 
 Pasos manuales
@@ -3404,8 +3401,9 @@ Desde A, quita la referencia entrante de B. Recarga A; ya no debe aparecer. El h
 
 Para comprobar las validaciones de API, puedes pegar este bloque en la consola del navegador con la app abierta y las notas creadas. Devuelve el estado HTTP para autorrelación, destino inexistente, creación y duplicado:
 
-JavaScript
+```javascript
 (async () => {
+
   const notes = await fetch("/api/documents").then((response) => response.json());
   const source = notes.find((note) => note.title === "RF09 B");
   const target = notes.find((note) => note.title === "RF09 A");
@@ -3430,7 +3428,7 @@ JavaScript
     duplicate: await addLink(target.id),             // esperado: 409
   };
 })();
-
+```
 Esos estados y resultados son los esperados por el código; todavía no están confirmados por una ejecución tuya.
 
 ---
@@ -3471,7 +3469,8 @@ Ya preparé el README y dejé señalados los datos que no se han confirmado en e
 Preparé el README en
 README.md. No ejecuté instalación, migraciones ni pruebas. La migración de RF-09 y los resultados recientes de arranque siguen marcados como pendientes.
 
-Markdown
+````markdown
+
 
 # Editor Markdown
 
@@ -3498,17 +3497,19 @@ Clona el repositorio o copia el proyecto a una carpeta nueva. Si lo clonas, sust
 
 ```powershell
 git clone URL_DEL_REPOSITORIO unir-gen-ai-actividad
+
 Set-Location -LiteralPath '.\unir-gen-ai-actividad'
 npm ci
+```
 Preparar la base de datos
-
 Las migraciones actualmente presentes en el árbol llegan a 0003_tearful_banshee.sql. El esquema TypeScript también incluye RF-09 (document_links), pero la migración correspondiente todavía no aparece en drizzle/.
 
 En el estado actual del proyecto, genera y aplica la migración pendiente antes de iniciar la aplicación:
 
-powershell
+```powershell
 npx drizzle-kit generate
 npx drizzle-kit migrate
+```
 
 Revisa y conserva el archivo SQL y los metadatos que genere Drizzle. Una vez que esa migración esté incluida en el repositorio, una carpeta nueva solo necesitará aplicar las migraciones versionadas con npx drizzle-kit migrate; no deberá generar otra migración durante la instalación habitual.
 
@@ -3516,21 +3517,24 @@ Arranque y acceso local
 
 Desde la raíz del proyecto:
 
-powershell
+```powershell
 npm run dev
+```
 
 La dirección local predeterminada de Next.js es:
 
-Plain text
+```text
 http://localhost:3000
+```
 
 Usa la dirección Local que imprima Next.js si el puerto 3000 está ocupado y el servidor selecciona otro. El comando de desarrollo y la dirección se incluyen como procedimiento esperado; su resultado de ejecución más reciente está pendiente de confirmación.
 
 Para iniciar una compilación de producción, los scripts disponibles son:
 
-powershell
+```powershell
 npm run build
 npm run start
+```
 
 npm run lint ejecuta biome check. El manifiesto no declara un script de pruebas automatizadas.
 
@@ -3595,7 +3599,7 @@ Escribe «Borrador sin guardar» sin guardarlo. Comprueba que la vista previa re
 Crea una carpeta principal y una subcarpeta; mueve notas y recarga para comprobar la persistencia.
 En «Lecturas», crea un vínculo a «Notas de clase». Abre «Notas de clase» y comprueba que «Lecturas» aparezca como referencia entrante.
 Árbol del proyecto
-Plain text
+```text
 .
 ├── .gitignore
 ├── AGENTS.md
@@ -3661,6 +3665,7 @@ Plain text
 ├── Documento-Inicial-Editor-Markdown.md
 ├── README.md
 └── tsconfig.json
+```
 
 editor.db, node_modules/ y .next/ son locales o generados y no forman parte del árbol versionado.
 
@@ -3669,8 +3674,9 @@ Resultados compartidos
 
 En el chat se compartió el resultado de:
 
-powershell
+```powershell
 npm ls next react react-dom drizzle-orm drizzle-kit better-sqlite3
+```
 
 Ese resultado reportó Next.js 16.5.1, React y React DOM 19.3.1, Drizzle ORM 0.45.4, Drizzle Kit 0.31.11 y better-sqlite3 13.2.0. Node.js 24.22.3 y npm 11.19.1 son las versiones de entorno comunicadas.
 
@@ -3685,9 +3691,8 @@ Probar relaciones B → A: referencia entrante, apertura por vínculo, renombrad
 Ejecutar y registrar npm run build y npm run lint si se requieren como evidencia de entrega.
 
 Los resultados de estos puntos deben añadirse después de ejecutarlos en el entorno local; este README no los presenta como pruebas ya completadas.
-
+````
 ---
-
 ## User
 
 Perfecto, del README comentas que hay cosas pendientes de confirmar. Ya se corrió la migración para document links, eso ya debería estar, hay que validarlo. Ya probé la aplicación, los recorridos para guardar, vista previa, exportación, eso ya quedó. ahorita adjunto, este, capturas de pantalla de eso, videograbaciones de video de cómo funciona. creo que agreguemos un espacio en el README para la grabación de un video, eso ya yo ahorita lo adjunto. Está probado el drag and drop ya, la persistencia de capitas está funcionando. La prueba, las relaciones están funcionando y voy a ejecutar y registrar npm run build y npm run lint para la evidencia de la entrega, pero hay que quitar esa sección que dice evidencia de entrega, es solamente como evidencia del sistema.
@@ -4227,10 +4232,10 @@ document-export.ts: hay un escape innecesario en una expresión regular y dos di
 
 Para que revise también los 10 diagnósticos ocultos, ejecuta estos comandos en PowerShell y comparte el resultado completo:
 
-powershell
+```powershell
 npx biome migrate
 npm run lint -- --max-diagnostics=100
-
+```
 biome migrate actualiza biome.json; revisa el cambio antes de conservarlo. No ejecuté comandos ni modifiqué archivos. Cuando compartas el resultado completo, podré darte las correcciones restantes sin dejar diagnósticos fuera. Como ya corriste lint, el README debería registrar este resultado como ejecutado con errores hasta que se corrija y vuelva a pasar.
 
 ---
@@ -4448,7 +4453,7 @@ Los errores vienen de dos causas: documentId sigue siendo nullable dentro de fun
 Copia estos cuatro archivos completos. No modifiqué archivos ni ejecuté el build.
 
 src/components/editor/document-links-panel.tsx
-TypeScript
+```typescript
 "use client";
 
 import { useEffect, useState } from "react";
@@ -4742,8 +4747,9 @@ export function DocumentLinksPanel({
     </section>
   );
 }
+```
 src/components/editor/markdown-preview.tsx
-TypeScript
+```typescript
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -4931,8 +4937,9 @@ export function MarkdownPreview({
     </p>
   );
 }
+```
 src/components/editor/revision-history-dialog.tsx
-TypeScript
+```typescript
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -5194,8 +5201,9 @@ export function RevisionHistoryDialog({
     </div>
   );
 }
+```
 src/lib/markdown-renderer.ts
-TypeScript
+```typescript
 import hljs from "highlight.js/lib/core";
 import javascript from "highlight.js/lib/languages/javascript";
 import MarkdownIt from "markdown-it";
@@ -5339,9 +5347,8 @@ export function renderMarkdown(markdownSource: string): string {
 }
 
 Resultado esperado al ejecutar npm run build: que TypeScript ya no reporte esos seis errores. Eso queda pendiente hasta que compartas la salida del siguiente build.
-
+```
 ---
-
 ## User
 
   unir-gen-ai-actividad  main  npm run build
@@ -5426,10 +5433,8 @@ Aplicaré las pautas de redacción natural de la skill human-writing para dejar 
 Ajusté el README con enfoque de documentación para desarrolladores y eliminé las referencias a «el usuario reportó». Apliqué la skill human-writing para mantener una redacción natural. Aquí está el archivo completo:
 
 F:\07_Projects\unir-gen-ai-actividad\README.md
-
-Markdown
+````
 # Editor Markdown
-
 Aplicación web local para crear y organizar notas Markdown, revisar su vista previa, consultar versiones guardadas y exportar documentos. Está configurada para uso individual en una sola máquina.
 
 ## Estado del proyecto
@@ -5453,10 +5458,10 @@ Clona el repositorio o copia el proyecto a una carpeta nueva. Si lo clonas, sust
 
 ```powershell
 git clone URL_DEL_REPOSITORIO unir-gen-ai-actividad
+
 Set-Location -LiteralPath '.\unir-gen-ai-actividad'
 npm ci
 ```
-
 ### Preparar la base de datos
 
 Las migraciones versionadas llegan a `0003_tearful_banshee.sql`. Esa migración crea la tabla `document_links` y aparece en `drizzle/meta/_journal.json` y en el snapshot `0003`. La migración RF-09 está aplicada en el entorno local; la revisión del repositorio confirma los archivos versionados, pero no inspecciona el estado interno de `editor.db`.
@@ -5466,7 +5471,6 @@ En una carpeta nueva, aplica las migraciones incluidas en el repositorio:
 ```powershell
 npx drizzle-kit migrate
 ```
-
 No generes una migración durante la instalación habitual. Genera otra solo si cambia el esquema y vas a versionar ese cambio.
 
 ## Arranque y acceso local
@@ -5476,22 +5480,20 @@ Desde la raíz del proyecto:
 ```powershell
 npm run dev
 ```
-
 La dirección local predeterminada de Next.js es:
 
 ```text
 http://localhost:3000
 ```
-
 Si el puerto 3000 está ocupado, usa la dirección `Local` que imprima Next.js. La salida de un arranque reciente no está registrada en este README.
 
 Para iniciar una compilación de producción, los scripts disponibles son:
 
 ```powershell
 npm run build
+
 npm run start
 ```
-
 `npm run lint` ejecuta `biome check`. El manifiesto no declara un script de pruebas automatizadas.
 
 ## Datos y base SQLite
@@ -5558,6 +5560,7 @@ No hay seed ni datos precargados. Para recrear el escenario de la actividad:
 
 ```text
 .
+
 ├── .gitignore
 ├── AGENTS.md
 ├── biome.json
@@ -5623,7 +5626,6 @@ No hay seed ni datos precargados. Para recrear el escenario de la actividad:
 ├── README.md
 └── tsconfig.json
 ```
-
 `editor.db`, `node_modules/` y `.next/` son locales o generados y no forman parte del árbol versionado.
 
 ## Evidencia del sistema
@@ -5644,7 +5646,6 @@ La salida registrada de este comando muestra las versiones instaladas:
 ```powershell
 npm ls next react react-dom drizzle-orm drizzle-kit better-sqlite3
 ```
-
 La salida mostró Next.js 16.5.1, React y React DOM 19.3.1, Drizzle ORM 0.45.4, Drizzle Kit 0.31.11 y better-sqlite3 13.2.0. El entorno de desarrollo usa Node.js 24.22.3 y npm 11.19.1.
 
 ### Build
@@ -5659,9 +5660,6 @@ La ejecución registrada de `npm run lint -- --max-diagnostics=100` revisó 53 a
 
 * Capturas de pantalla: pendientes de incorporar.
 * Grabación del recorrido: pendiente de incorporar.
-
+````
 ---
-
 ## User
-
-commit
