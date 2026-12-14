@@ -1,0 +1,15 @@
+[preparación] Copiando proyecto y dependencias a F:\07_Projects\.unir-actividad-02-tmp-007770e\unir-gen-ai-actividad-test-runs\http-smoke-5c3b2270\project
+
+[migrations 2026-12-14T02:29:57.941Z]
+Migraciones de SQLite aplicadas en ./editor.db
+
+
+[next-start] pid=45352 port=57770 database=F:\07_Projects\.unir-actividad-02-tmp-007770e\unir-gen-ai-actividad-test-runs\http-smoke-5c3b2270\project\editor.db
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://127.0.0.1:57770
+- Network:       http://127.0.0.1:57770
+✓ Ready in 7.4s
+✓ Running next.config.ts took 1100ms
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\F:\\07_Projects\\.unir-actividad-02-tmp-007770e\\unir-gen-ai-actividad-test-runs\\http-smoke-5c3b2270\\project\\node_modules\\next\\dist\\esm\\server\\stream-utils").
+
+[next-stop] pid=45352 exitCode=1 signal=null

@@ -1,253 +1,595 @@
-# Guía paso a paso para la actividad 2
+# Guía paso a paso para la Actividad 02
 
-Genera y ejecuta una batería de pruebas para el **editor Markdown de la actividad 1**. La pregunta principal es si el editor preserva el trabajo del usuario. Además de verificar el CRUD, la suite debe distinguir el borrador que se previsualiza, el documento guardado, las revisiones y la versión que se exporta.
+El objetivo es comprobar con pruebas automatizadas que el editor Markdown de la Actividad 01 conserva el trabajo del usuario. En esta actividad importa distinguir cuatro cosas: lo que estás escribiendo, lo que ya guardaste, lo que quedó en el historial y lo que sale en la exportación.
 
-Trabaja **en modo chat, sin activar el modo agente**, según la indicación dada en clase. Tú compartes requisitos y archivos, integras las pruebas y la configuración generadas y ejecutas los comandos. Pide al chat cualquier corrección de código o scripts y registra la salida que tú observaste.
+[Consigna y rúbrica oficiales](psuiadesoft02_act2.md) · [Plantilla del informe en Word](Plantilla-Entregable-Actividad-02.docx) · [Guía de la Actividad 01](../Actividad-01/Guia-Actividad-01.md)
 
-La priorización vale 2 puntos, el trabajo con IA y la calidad de los casos suman 5, y la documentación y presentación completan los 3 restantes. [Consigna y rúbrica oficiales](psuiadesoft02_act2.md) · [Plantilla del informe en Word](Plantilla-Entregable-Actividad-02.docx)
+## Cómo usar estos prompts
 
-## 1. Identifica la versión y los riesgos
+Abre **otra conversación en modo chat**. Pega el **Prompt 01** completo al inicio y sigue con un prompt por paso. Si cambias de conversación, vuelve a pegar el Prompt 01 y adjunta la matriz aprobada y los archivos de la última versión que comprobaste. Sustituye los campos entre corchetes con tus datos reales.
 
-Anota el hash, la etiqueta o el nombre exacto del ZIP entregado en la actividad 1. Conserva la línea base y trabaja en una copia. Recupera la especificación aprobada, el árbol de archivos, la configuración de la base y las rutas reales de la API. Si tu versión final cambió algún criterio, refleja esa diferencia en la matriz y en el informe. [Requisitos del editor en la guía de la actividad 1](../Actividad-01/Guia-Actividad-01.md#1-fija-un-alcance-que-también-sirva-para-la-actividad-2)
+**El asistente genera código. Nosotros lo revisamos, lo copiamos, instalamos las dependencias, arrancamos el servidor y ejecutamos todas las pruebas.** El asistente puede proponer comandos y analizar las salidas que le pasemos. Durante la actividad no le pedimos que ejecute comandos, levante servicios, interactúe con el navegador ni declare que un caso pasó sin nuestra evidencia.
 
-Prioriza la pérdida de cambios, la eliminación del documento equivocado, la exportación de una versión incorrecta y una revisión que se pierda o duplique. Los resultados esperados salen del requisito aprobado. El código sirve para localizar el punto de entrada y preparar datos.
+Guarda el texto exacto de los prompts aplicados y los extractos relevantes de las respuestas. Numera las interacciones como `I-01`, `I-02`, etc. La numeración corresponde a tus intercambios reales. Puedes usar más de un intercambio para un mismo paso.
 
-### Matriz de partida
+## Estado del proyecto al revisar la guía
 
-Agrupa o parametriza casos cuando compartan preparación. Conserva en la matriz qué resultado observable comprueba cada uno.
+Revisión documental del **13 de diciembre de 2026**. Se inspeccionaron los archivos del repositorio. En esta revisión de la guía no se ejecutaron pruebas.
 
-| Caso | Requisito y prioridad | Nivel sugerido | Acción y resultado esperado |
+| Punto de partida | Lo que consta en el repositorio |
+| --- | --- |
+| Revisión | Rama `testing` limpia en `cfa2879`, en el mismo commit que `main`. Conserva ese hash como referencia si parte de la Actividad 01. Registra por separado el hash que termines probando. |
+| Stack | Next.js 16.5.1 con App Router, React 19.3.1 y TypeScript. Usa npm y `package-lock.json`. El README registra Node.js 24.22.3 y npm 11.19.1. Anota las versiones de tu propia ejecución. |
+| Persistencia | SQLite con Drizzle ORM y `better-sqlite3`. En local usa `./editor.db`. En Railway usa `/data/editor.db`. `npm run dev` y `npm start` aplican las migraciones antes de arrancar. |
+| Markdown | `src/lib/markdown-renderer.ts` utiliza `markdown-it`, `highlight.js` para JavaScript y `sanitize-html`. La vista previa recibe el borrador y la exportación lee la versión guardada. |
+| Acceso | La [demo de Railway](https://editor-markdown-production.up.railway.app/) pide autenticación HTTP básica. El desarrollo local puede arrancar sin `EDITOR_AUTH_SHA256`. Si la prueba requiere autenticación, usa una credencial ficticia que solo exista en el entorno de pruebas. |
+| Suite | `package.json` declara arranque, migración, compilación, lint y formato. Todavía no declara scripts ni dependencias para una suite automatizada. La Actividad 02 consiste en construirla. |
+
+### Decisiones que afectan las aserciones
+
+- **RF-07 exige que un guardado idéntico no agregue una revisión.** La lectura del código actual muestra que `PUT /api/documents/[id]` registra una revisión nueva aunque el título y el cuerpo sean iguales. Es una discrepancia detectada al revisar el código. El caso **T-09** debe exigir que el historial quede igual. Si falla cuando lo ejecutemos, conservaremos ese resultado y pediremos la corrección en un intercambio separado.
+- El historial sirve las **tres revisiones más recientes**. Para contar todas, consulta la base temporal en modo lectura o prepara un caso donde el límite no oculte el defecto. **Cargar como borrador** modifica el editor y requiere un guardado explícito para persistir.
+- Las carpetas se muestran como un árbol y pueden anidarse. Para RF-08, comprueba dónde aparece la nota y qué `folderId` queda guardado. El alcance base no depende de que exista un selector de filtros separado.
+- Los vínculos actuales se consultan como **referencias entrantes**. Si enlazas A → B, al abrir B aparece A como origen. Valida la relación por ID tras renombrar y documenta cualquier diferencia con el recorrido descrito en RF-09.
+- RF-06 se evalúa con la descarga **HTML**. Markdown y la opción de imprimir o guardar como PDF pueden cubrirse aparte. La ruta con `format=pdf` devuelve HTML preparado para imprimir.
+- Los resultados de compilación, lint, autenticación y persistencia que ya se comprobaron durante la Actividad 01 sirven de contexto. Para la Actividad 02 registra tu propia ejecución de la suite.
+
+### Mapa de archivos y contratos
+
+| Flujo | Punto de entrada real |
+| --- | --- |
+| Crear y listar | `POST /api/documents` crea la nota con título provisional y sin cuerpo. `GET /api/documents` lista las notas. |
+| Abrir, guardar y eliminar | `GET /api/documents/[id]`, `PUT /api/documents/[id]` con `{title, body}` y `DELETE /api/documents/[id]`. |
+| Vista previa | `POST /api/preview` con `{documentId, markdown, requestId}`. Devuelve HTML, el ID de la nota y el ID de la petición. El cliente controla el orden y cancela peticiones anteriores. |
+| Historial y exportación | `GET /api/documents/[id]/revisions` y `GET /api/documents/[id]/export?format=html`. |
+| Carpetas | `GET /api/folders`, `POST /api/folders` con `{name, parentId}` y `PATCH /api/folders/[id]` con `{parentId}`. Para mover una nota, `PATCH /api/documents/[id]/folder` con `{folderId}`. `null` devuelve la nota a «Sin carpeta». |
+| Vínculos | `POST /api/documents/[id]/links` con `{targetId}`, `GET /api/documents/[id]/backlinks` y `DELETE /api/documents/[id]/backlinks/[sourceId]`. En las dos últimas, `id` corresponde a la nota destino. |
+| Base y migraciones | `src/lib/db/path.mjs`, `src/lib/db/index.ts`, `src/lib/db/schema.ts`, `scripts/migrate.mjs` y `drizzle/`. |
+| Interfaz y acceso | `src/app/page.tsx`, `src/components/editor/`, `src/proxy.ts` y `src/lib/editor-auth.ts`. |
+
+## Paso 1. Abre el chat y fija la versión
+
+**Prepara.** Ten a mano la consigna, los RF de la Actividad 01, el README, el manifiesto y el árbol del repositorio. Si trabajas desde un ZIP, identifica su versión. Si trabajas con Git, puedes consultar `git status --short --branch` y `git rev-parse HEAD` tú mismo.
+
+### Prompt 01 · Encuadre para un chat nuevo
+
+~~~text
+Voy a preparar las pruebas de la Actividad 02 sobre mi editor Markdown. La revisión de partida es [hash o ZIP] en [rama]. Trabajo en [sistema, shell, versión de Node.js y versión de npm]. Adjunto la consigna, los requisitos RF-01 a RF-09, el README y los archivos que identifican el stack y las rutas.
+
+Trabajemos en modo chat. Puedes generar código, configuración, scripts, comandos y documentación. Nosotros aplicamos los cambios, arrancamos la app, ejecutamos todas las pruebas y te compartimos las salidas. No ejecutes comandos ni pruebas, no uses el navegador y no edites archivos por tu cuenta. Cuando te pida código, devuelve el contenido completo de cada archivo nuevo o modificado y su ruta. Si necesitas ver otro archivo, pídeme ese archivo.
+
+Redacta en español claro y directo. Si tienes disponible la skill human-writing, úsala para que las instrucciones y las explicaciones suenen naturales.
+
+En esta primera respuesta identifica la versión, los puntos de entrada reales y las funciones con mayor riesgo de pérdida de datos. Distingue lo que puedes confirmar leyendo archivos de lo que tendremos que comprobar nosotros. Por ahora no generes la suite.
+~~~
+
+**Avanza cuando** la respuesta identifique la línea base, el alcance inicial y los archivos que falta compartir.
+
+## Paso 2. Decide qué pruebas entran en la entrega
+
+| Caso | Requisito y nivel                | Prioridad                | Qué debe comprobar                                                                                                                                         |
+| ---- | -------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T-01 | RF-01 · API                      | Alta                     | Crea A y B, guarda textos distintos y comprueba lista, IDs y contenido de cada nota.                                                                       |
+| T-02 | RF-02 · API/SQLite               | Alta                     | Guarda título y cuerpo. Cierra y vuelve a iniciar el proceso con el mismo archivo temporal y reabre la nota.                                               |
+| T-03 | RF-02 · API                      | Alta                     | Un título vacío o de solo espacios se rechaza. Los datos guardados y el historial se conservan.                                                            |
+| T-04 | RF-03, RF-07, RF-09 · API/SQLite | Alta                     | Al borrar B desaparecen su documento, sus revisiones y sus vínculos entrantes y salientes. A sigue accesible.                                              |
+| T-05 | RF-05 · Unitaria                 | Media                    | Un encabezado, una lista, un enlace HTTP/HTTPS y un bloque JavaScript producen el formato esperado. Un lenguaje desconocido conserva el código legible.    |
+| T-06 | RF-05 · Unitaria                 | Alta                     | El HTML escrito se muestra como texto. Destinos como una URL relativa o `mailto:` quedan sin enlace activo.                                                |
+| T-07 | RF-05, RF-07 · API               | Alta                     | Previsualizar un borrador distinto devuelve su HTML y conserva el título, cuerpo e historial guardados.                                                    |
+| T-08 | RF-06 · API                      | Alta                     | La descarga HTML anuncia un archivo y contiene la última versión guardada aunque exista un borrador distinto.                                              |
+| T-09 | RF-07 · API/SQLite               | Alta                     | Crear registra la revisión 1. Cambiar el cuerpo o solo el título agrega una revisión por cambio. Repetir el mismo título y cuerpo conserva el historial.   |
+| T-10 | RF-08 · API                      | Media                    | Asignar una carpeta a una nota y devolverla a «Sin carpeta» cambia el `folderId` persistido de forma comprobable.                                          |
+| T-11 | RF-09 · API                      | Media                    | En A → B, B muestra la referencia entrante de A. Renombrar una nota conserva el vínculo por ID y quitarlo elimina solo esa relación.                       |
+| T-12 | RF-09 · API                      | Media                    | Duplicado, autorreferencia y destino inexistente se rechazan. La relación válida permanece intacta.                                                        |
+| T-13 | RF-04, RF-05 · Navegador         | Alta                     | Se puede alternar entre edición, dividido y vista previa. El borrador permanece y el código se ve resaltado.                                               |
+| T-14 | RF-02 · Navegador                | Alta                     | Guardar por atajo persiste el contenido. Si el guardado se rechaza, el aviso aparece y el borrador sigue editable.                                         |
+| T-15 | RF-03 · Navegador                | Alta                     | Cancelar conserva la nota. Confirmar elimina la nota seleccionada y conserva las demás.                                                                    |
+| T-16 | RF-06, RF-07 · Navegador         | Alta                     | El historial muestra una versión anterior. Con otro borrador sin guardar, el HTML descargado corresponde a la última versión guardada.                     |
+| T-17 | RF-05 · Navegador                | Media                    | Retrasar de forma controlada una petición de vista previa y escribir otro texto deja en pantalla el resultado más reciente.                                |
+| T-18 | Acceso a la demo · HTTP          | Alta si entra en alcance | Un servidor local con una credencial ficticia devuelve `401` sin ella o si es incorrecta. Con la credencial válida se abre el editor y se consulta su API. |
+
+
+### Prompt 02 · Ajusta la matriz
+
+~~~text
+Adjunto la matriz de partida, los RF aprobados y los contratos que revisamos. Quiero una matriz que nos diga qué observar cuando ejecutemos cada prueba. Para cada caso devuelve ID, requisito, prioridad y motivo, nivel, preparación, acción, resultado esperado y cómo se verificará. Separa los casos opcionales.
+
+Conserva T-09 como prueba de aceptación. Si guardo dos veces el mismo título y cuerpo, el segundo guardado debe dejar intacto el historial. El código actual parece agregar una revisión: registra la discrepancia como hallazgo pendiente de ejecución. No adaptes la expectativa para que el caso pase ni cambies la app en este paso.
+
+Distingue la expectativa aprobada del comportamiento que solo hemos leído en código. Si una parte de RF-08 o RF-09 no coincide con la interfaz actual, deja la diferencia explícita. Termina con la matriz para que la revisemos. Todavía no generes ni ejecutes pruebas.
+~~~
+
+**Avanza cuando** cada caso tenga un resultado comprobable y exista una decisión sobre T-18, T-19 y las diferencias de alcance.
+
+## Paso 3. Genera el entorno de pruebas
+
+**Propuesta.** Usa Jest para funciones puras, Playwright para el navegador y peticiones HTTP a una instancia real de Next.js para integración. El asistente puede proponer otro reparto de herramientas si justifica cómo respetará el stack y el aislamiento. Consulta las guías de Jest y Playwright de la versión instalada, en `node_modules/next/dist/docs/app/guides/testing/`, antes de adoptar una configuración.
+
+### Prompt 03 · Genera configuración, scripts y un caso mínimo
+
+~~~text
+Adjunto package.json, package-lock.json, tsconfig.json, next.config.ts, AGENTS.md, la matriz y los archivos de base y migraciones. Compartiré también las guías de Jest y Playwright incluidas en la versión de Next.js instalada si no puedes consultarlas.
+
+Genera la configuración y los scripts para Jest, integración HTTP y Playwright en Windows con PowerShell y npm. Primero entrégame un caso mínimo para cada grupo. Quiero comprobar que el runner descubre los tests, que Next.js responde y que Chromium abre el editor local. Indica qué comandos debemos ejecutar después de aplicar los archivos.
+
+Cada caso que escribe en SQLite debe usar un directorio temporal propio o un servidor aislado con un reinicio de datos explícito. El servidor de pruebas debe arrancar en loopback, con un puerto asignado para esa ejecución. Las migraciones, las peticiones y las comprobaciones de SQLite tienen que usar el mismo archivo temporal. Si se prueba un reinicio, los dos procesos de ese caso deben usar ese mismo archivo.
+
+Todavía no existe una variable genérica para elegir cualquier archivo de SQLite. Revisa src/lib/db/path.mjs y propón cómo aislarlo: una copia desechable del proyecto con su propia base, o un ajuste explícito y revisable para recibir una ruta temporal. Si propones ese ajuste, explica cómo quedará impedido que una prueba use editor.db de trabajo o Railway. Deja que aprobemos el ajuste antes de generar el cambio de la app.
+
+Devuelve configuración, fixtures, código, scripts y comandos completos por ruta. Incluye cómo se cierran los procesos y dónde quedan los logs y descargas. No instales dependencias ni ejecutes las comprobaciones.
+~~~
+
+**Avanza cuando** esté claro cómo distinguir la base normal de la temporal. En PowerShell anota la ruta real que abrió el servidor. No borres ni reutilices tu `editor.db`. Las pruebas nunca deben apuntar al dominio de Railway ni a `/data/editor.db`.
+![[Pasted image 20261213180229.png]]
+
+### Evidencia de aislamiento recuperada
+
+El manifiesto de T-02 registra la carpeta temporal, el archivo SQLite y la versión de Node.js de la ejecución en `007770e`. También confirma que la copia excluyó archivos `.env` y que no heredó las variables de Railway. El paso 6 incluye la comprobación de que ambos procesos abrieron la misma base. [Manifiesto del entorno T-02](attachments/actividad-02-007770e/T-02-entorno.json).
+
+## Paso 4. Comprueba la instalación antes de generar toda la suite
+
+**Hazlo tú.** Aplica los archivos que aprobaste, instala las dependencias y ejecuta solo los casos mínimos. Guarda el comando, las versiones, la salida y la ruta temporal. Si falla, pasa la salida al asistente con este prompt.
+``
+### Prompt 04 · Revisa la prueba de arranque
+
+~~~text
+Apliqué [archivos] y ejecuté [comando exacto] en [revisión, sistema y versiones]. Esta es mi salida: [pega el log y el resultado]. La base que abrió el servidor fue [ruta] y usé el puerto [puerto].
+
+Dime si la evidencia alcanza para confirmar que se descubrieron los casos, arrancó la app y quedó aislada la base. Si falta una comprobación, dame el comando exacto para que yo la haga. Si encontraste un problema de configuración, explica la causa probable y devuélveme los archivos completos que deba cambiar. Yo repito la ejecución.
+~~~
+
+**Avanza cuando** tú hayas ejecutado los casos mínimos y registrado evidencia de aislamiento y arranque.
+
+
+### Evidencia de arranque recuperada
+
+- Chromium abrió el editor local aislado en la ejecución de `npm run test:playwright`. [Salida de Playwright](attachments/actividad-02-007770e/playwright-local.log).
+- El smoke HTTP de la ejecución en `007770e` agotó su plazo de 120 segundos, también en la repetición focalizada. El servidor registró la migración y el lanzamiento de Next. La captura anterior del paso 5 conserva el smoke HTTP que sí pasó. [Salida de la repetición](attachments/actividad-02-007770e/http-smoke-retry.log) · [Registro de preparación del servidor](attachments/actividad-02-007770e/smoke-http-servidor.log).
+
+![[attachments/actividad-02-007770e/smoke-chromium.png]]
+
+## Paso 5. Genera las pruebas unitarias del renderizador
+
+### Prompt 05 · Formato y contenido permitido
+
+~~~text
+Genera T-05 y T-06. Adjunto src/lib/markdown-renderer.ts, package.json y la configuración de Jest aprobada. Usa renderMarkdown con datos escritos para cada caso. Estas pruebas deben poder correr sin Next.js ni una base SQLite.
+
+Comprueba lo que importa del HTML: encabezado, lista, enlaces HTTP y HTTPS, resaltado de un bloque JavaScript y texto escapado cuando el lenguaje no se reconoce. Incluye HTML literal escrito en Markdown y destinos que no deben resultar clicables. Evita comparar espacios, el HTML entero o detalles de marcado sin valor para el requisito.
+
+Devuelve los archivos completos, los IDs cubiertos y los comandos para ejecutar solo estas unitarias. Yo ejecuto los tests y te paso la salida.
+~~~
+
+**Avanza cuando** las aserciones comprueben estructura o texto observable, y tengas el primer resultado real.
+
+![[Pasted image 20261213181547.png]]
+
+### Evidencia de Jest recuperada
+
+`npm run test:jest` ejecutó un caso y pasó. El smoke ejercita `makeExportFilename` y confirma que Jest descubre y ejecuta código TypeScript del proyecto. T-05 y T-06 siguen sin pruebas unitarias en esta revisión. [Salida guardada de Jest](attachments/actividad-02-007770e/jest.log).
+
+## Paso 6. Genera las integraciones de guardado, borrado e historial
+
+### Prompt 06 · Comprueba qué queda en SQLite
+
+~~~text
+Genera T-01 a T-04 y T-09. revisa los Route Handlers de documentos e historial, el esquema, las migraciones y el entorno temporal que ya ejecutamos. genera la Prueba a través de HTTP. Puedes consultar las tablas del archivo temporal en modo lectura para comprobar las eliminaciones en cascada y contar todas las revisiones.
+
+Para T-02 haz una separación real de procesos: guarda mediante el primero, ciérralo, inicia el segundo con la misma base temporal y recupera la nota por ID. Para T-04 crea vínculos que entren y salgan de B, borra B y verifica qué se conserva y qué desaparece.
+
+En T-09 cubre revisión inicial, cambio de cuerpo y cambio de título. Separa el caso del guardado idéntico: toma los datos ya guardados, repite el mismo PUT y exige que no cambien la cantidad de revisiones ni su versión más reciente. Mantén la aserción aunque hayas leído que el código actual incumple el requisito. No simules el guardado con un mock y no lo marques como omitido. No corrijas la app todavía.
+
+Entrégame los archivos completos y un comando para ejecutar T-09 por separado. Yo correré el grupo y conservaré la salida del caso tal como se observe.
+~~~
+
+**Avanza cuando** hayas guardado evidencia de la primera ejecución. Si T-09 falla, conserva esa salida antes de pedir la corrección en el paso 10.
+![[Pasted image 20261213182750.png]]
+
+![[Pasted image 20261213182820.png]]
+
+```bash
+npm run test:http
+
+> unir-gen-ai-actividad@0.1.0 test:http
+> node --test --test-concurrency=1 tests/integration/http-smoke.test.cjs tests/integration/documents.test.cjs tests/integration/revisions.test.cjs
+
+✔ T-01 crea, lista y abre A y B por sus propios IDs (51098.025ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-01-9b49f511
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-01-9b49f511\project\editor.db
+✔ T-02 recupera título y Markdown en un segundo proceso con la misma SQLite (96849.5242ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-02-1208d9bf
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-02-1208d9bf\project\editor.db
+ℹ Procesos consecutivos 44024 y 39132; SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-02-1208d9bf\project\editor.db
+✔ T-03 rechaza títulos vacíos y de espacios y conserva datos e historial (74715.1212ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-03-1293cf1e
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-03-1293cf1e\project\editor.db
+✔ T-04 borra B, todas sus revisiones y sus vínculos, y conserva A, C y A → C (63784.8866ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-04-fe54153a
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-04-fe54153a\project\editor.db
+✔ Next responde en loopback y consulta la SQLite aislada (60931.7307ms)
+✔ T-09a registra revisión inicial y agrega una por cambio de cuerpo o solo título (70500.022ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09a-f87ec9d7
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-09a-f87ec9d7\project\editor.db
+✖ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (63643.4187ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-09b-9af7c27c
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-09b-9af7c27c\project\editor.db
+ℹ PUT idéntico: antes={"count":4,"latestVersion":4} después={"count":5,"latestVersion":5}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481863.3002
+
+✖ failing tests:
+
+test at tests\integration\revisions.test.cjs:62:1
+✖ T-09b un PUT idéntico conserva la cantidad total de revisiones y la última versión (63643.4187ms)
+  AssertionError [ERR_ASSERTION]: Un PUT idéntico debe conservar el total de revisiones y su última versión.
+  + actual - expected
+
+    {
+  +   count: 5,
+  +   latestVersion: 5
+  -   count: 4,
+  -   latestVersion: 4
+    }
+
+      at TestContext.<anonymous> (F:\07_Projects\unir-gen-ai-actividad\tests\integration\revisions.test.cjs:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { count: 5, latestVersion: 5 },
+    expected: { count: 4, latestVersion: 4 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+```
+
+
+### Evidencia de guardado e historial recuperada
+
+En la corrida completa sobre `007770e`, T-01 a T-04 y T-09a pasaron. En T-02, los procesos `23324` y `24808` abrieron el mismo archivo SQLite temporal. En T-04 desaparecieron B, sus revisiones y sus vínculos, y se conservó A → C. [Salida HTTP](attachments/actividad-02-007770e/http-local.log) · [Reinicio de T-02](attachments/actividad-02-007770e/T-02-reinicio.jsonl) · [Comprobaciones de T-04](attachments/actividad-02-007770e/T-04-borrado.jsonl).
+
+T-09b reprodujo el fallo de la salida original de este paso. El PUT con el mismo título y cuerpo respondió, pero la consulta a SQLite cambió de `{"count":4,"latestVersion":4}` a `{"count":5,"latestVersion":5}`. [Comprobaciones de SQLite de T-09b](attachments/actividad-02-007770e/T-09b-revisiones.jsonl).
+
+## Paso 7. Genera las integraciones de vista previa, exportación, carpetas y vínculos
+
+### Prompt 07 · Distingue borrador, guardado y relaciones
+
+~~~text
+Genera T-07, T-08 y T-10 a T-12 con la base temporal aprobada. Adjunto las rutas de vista previa, exportación, carpetas, links y backlinks, y los tests de integración ya generados.
+
+Usa textos que pueda identificar a simple vista: «Versión uno», «Versión dos» y «Borrador sin guardar». Comprueba que POST /api/preview representa el borrador y conserva el estado persistido. En GET /api/documents/[id]/export?format=html verifica la descarga y el contenido de la versión guardada. Asegúrate de que el borrador no aparezca en el archivo.
+
+En carpetas, comprueba el cambio de folderId y la vuelta a null. En vínculos, respeta la dirección A → B y consulta las referencias entrantes en B. Comprueba que renombrar no rompe el ID, que quitar el vínculo no borra notas y que las solicitudes inválidas no alteran la relación válida.
+
+Si T-18 o T-19 están aprobados, genéralos como casos separados. Para autenticación, usa exclusivamente una credencial local ficticia. Para carpetas, incluye ciclos y borrado según el efecto que defina el contrato. Devuélveme los archivos completos, los IDs y los comandos. Yo ejecuto el grupo.
+~~~
+
+**Avanza cuando** los casos validen tanto la respuesta como los datos que deben permanecer o cambiar.
+![[Pasted image 20261213190433.png]]
+
+![[Pasted image 20261213190443.png]]
+
+![[Pasted image 20261213190505.png]]
+
+
+### Evidencia de vista previa, exportación, carpetas y vínculos recuperada
+
+| Caso | Resultado observado | Archivo guardado |
+| --- | --- | --- |
+| T-07 | La vista previa representó el borrador y conservó el documento y el historial guardados. | [Comprobaciones de T-07](attachments/actividad-02-007770e/T-07-vista-previa.jsonl) |
+| T-08 | El HTML descargado contenía la Versión 2 guardada y excluía el borrador. | [HTML descargado](attachments/actividad-02-007770e/T-08-version-2.html) |
+| T-10 | `folderId` se guardó con la carpeta y volvió a `null` al desasignar la nota. | [Comprobaciones de carpeta](attachments/actividad-02-007770e/T-10-carpetas.jsonl) |
+| T-11 y T-12 | El vínculo sobrevivió al cambio de nombre. Las solicitudes inválidas dejaron intacta la relación válida. | [Relación por ID](attachments/actividad-02-007770e/T-11-vinculo.jsonl) · [Validaciones](attachments/actividad-02-007770e/T-12-validaciones.jsonl) |
+| T-18 | El editor y la API devolvieron `401` sin credencial o con una incorrecta y `200` con la credencial ficticia válida. | [Salida del caso de acceso](attachments/actividad-02-007770e/auth-local.log) · [Estados HTTP registrados](attachments/actividad-02-007770e/T-18-estados-http.jsonl) |
+
+## Paso 8. Genera y ejecuta las pruebas de navegador
+
+### Prompt 08 · Prueba los recorridos con Playwright
+
+~~~text
+Genera T-13 a T-17 con Playwright. Adjunto src/app/page.tsx, los componentes del editor, la matriz y el arranque local aislado. Usa los roles y las etiquetas que existen en el código, como «Modo de vista», «Contenido Markdown de la nota» y «Ver historial de versiones». Si un control no tiene un nombre estable, explícame qué selector propones y por qué.
+
+Comprueba los tres modos, el guardado con Ctrl+S en Windows, su efecto tras recargar y la conservación del borrador ante un rechazo controlado. Cubre cancelar y confirmar un borrado, abrir el historial y descargar el HTML de la última versión guardada mientras existe un borrador diferente.
+
+Para T-17 controla el orden de las respuestas de vista previa. Escribe dos borradores distinguibles y comprueba que, cuando termina el flujo, aparece el segundo. Usa esperas basadas en un estado observable. Las trazas, capturas y descargas deben asociarse con el ID del caso.
+
+Devuelve tests, configuración y comandos completos. Yo instalo el navegador, arranco Next.js en el entorno de pruebas y ejecuto los escenarios. Si algo queda como comprobación manual, identifícalo aparte.
+~~~
+
+**Avanza cuando** la ejecución use el servidor local de pruebas y puedas relacionar cada captura o traza con un caso de la matriz. Si el entorno no permite automatizar un flujo, conserva el límite y registra una comprobación manual solo si la realizaste.
+
+![[Pasted image 20261213195400.png]]
+
+
+```bash
+npm run test:playwright:editor -- --list
+npm run test:playwright:editor
+
+> unir-gen-ai-actividad@0.1.0 test:playwright:editor
+> playwright test --config playwright.config.cjs editor-flows.spec.cjs history-exports.spec.cjs --list
+
+Listing tests:
+  editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado
+  editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo
+  editor-flows.spec.cjs:94:1 › T-15 cancelar conserva B y confirmar elimina solo B
+  editor-flows.spec.cjs:123:1 › T-17 la respuesta del primer borrador llega al final y se conserva el segundo
+  history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada
+Total: 5 tests in 2 files
+
+> unir-gen-ai-actividad@0.1.0 test:playwright:editor
+> playwright test --config playwright.config.cjs editor-flows.spec.cjs history-exports.spec.cjs
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado (5.4s)
+[T-13] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-13-c970fc5e\project\editor.db
+[T-13] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-13-c970fc5e
+  ✘  2 tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo (5.2s)
+[T-14] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-14-93175c3b\project\editor.db
+[T-14] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-14-93175c3b
+  ✓  3 tests\playwright\editor-flows.spec.cjs:94:1 › T-15 cancelar conserva B y confirmar elimina solo B (9.7s)
+[T-15] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-15-da869b5a\project\editor.db
+[T-15] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-15-da869b5a
+  ✓  4 tests\playwright\editor-flows.spec.cjs:123:1 › T-17 la respuesta del primer borrador llega al final y se conserva el segundo (5.8s)
+[T-17] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-17-03fa5775\project\editor.db
+[T-17] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-17-03fa5775
+  ✓  5 tests\playwright\history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada (13.1s)
+[T-16] SQLite C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-16-c2fd01b2\project\editor.db
+[T-16] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-16-c2fd01b2
+
+  1) tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "T-14 · rechazo controlado del guardado"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="fixed bottom-5 right-5 z-[80] flex max-w-[calc(100vw-2.5rem)] items-center gap-4 rounded-md border border-destructive/60 bg-card px-4 py-3 text-sm shadow-xl">…</div> aka getByText('T-14 · rechazo controlado del')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 15000ms
+      - waiting for getByRole('alert')
+
+      78 |     await bodyInput(page).press("Control+s");
+      79 |     expect((await rejected).status()).toBe(503);
+    > 80 |     await expect(page.getByRole("alert")).toContainText("T-14 · rechazo controlado del guardado");
+         |                                           ^
+      81 |     await expect(bodyInput(page)).toBeEnabled();
+      82 |     await expect(bodyInput(page)).toHaveValue(draftBody);
+      83 |     await expect(titleInput(page)).toHaveValue(draftTitle);
+        at F:\07_Projects\unir-gen-ai-actividad\tests\playwright\editor-flows.spec.cjs:80:43
+
+    attachment #1: T-14-entorno (application/json) ─────────────────────────────────────────────────
+    artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\attachments\T-14-entorno-2f1e7356cc62135716bec654f028a094a4642a75.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: T-14-estado-final (image/png) ───────────────────────────────────────────────────
+    artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\attachments\T-14-estado-final-c91dcd96ae8f6b8ff0ca6d530285ee649cea2f45.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: video (video/webm) ──────────────────────────────────────────────────────────────
+    artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\playwright\test-results\editor-flows-T-14-guarda-c-fe12c-el-borrador-ante-un-rechazo\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\playwright\editor-flows.spec.cjs:45:1 › T-14 guarda con Control+S, persiste tras recargar y conserva el borrador ante un rechazo
+  4 passed (8.2m)
+
+To open last HTML report run:
+
+  npx playwright show-report artifacts\playwright\report
+```
+
+
+```bash
+ npm run test:playwright:manual
+
+> unir-gen-ai-actividad@0.1.0 test:playwright:manual
+> node scripts/start-isolated-editor.cjs
+
+Abre el editor de pruebas en http://127.0.0.1:58880
+Abre T-16 manual · Versión 2 y escribe Borrador sin guardar sin guardarlo.
+Guarda el PDF y las capturas de la comprobación en F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-16-manual-38ef4a20\downloads
+SQLite de este entorno: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-16-manual-38ef4a20\project\editor.db
+Pulsa Ctrl+C en esta terminal al terminar para cerrar Next.
+
+
+```
+
+![[Pasted image 20261213200006.png]]
+
+![[Pasted image 20261213200022.png]]
+
+![[Pasted image 20261213200036.png]]
+
+### Evidencia automatizada de navegador recuperada
+
+La corrida completa aprobó T-15 y T-17. T-13 y T-16 agotaron el tiempo de preparación en esa corrida y pasaron al repetirlos. T-14 se detuvo en el selector del aviso después del `503` simulado. [Salida de la corrida completa](attachments/actividad-02-007770e/playwright-local.log) · [Salida de la repetición de T-13 y T-16](attachments/actividad-02-007770e/playwright-retry-sibling.log).
+
+| Caso | Evidencia |
+| --- | --- |
+| T-13 · Modos del editor y resaltado | [Captura de la repetición](attachments/actividad-02-007770e/T-13-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-13-traza.zip) |
+| T-14 · Guardado y rechazo | [Traza del fallo](attachments/actividad-02-007770e/T-14-traza.zip) · [Contexto del selector](attachments/actividad-02-007770e/T-14-error-context.md) · [Consulta posterior de SQLite](attachments/actividad-02-007770e/t14-sqlite-final.json) |
+| T-15 · Cancelar y confirmar borrado | [Captura final](attachments/actividad-02-007770e/T-15-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-15-traza.zip) |
+| T-16 · Historial y exportaciones | [Captura final](attachments/actividad-02-007770e/T-16-estado-final.png) · [Traza aprobada](attachments/actividad-02-007770e/T-16-traza.zip) · [HTML](attachments/actividad-02-007770e/T-16-version-2.html) · [Markdown](attachments/actividad-02-007770e/T-16-version-2.md) · [PDF generado por Chromium](attachments/actividad-02-007770e/T-16-version-2.pdf) |
+| T-17 · Respuestas de vista previa fuera de orden | [Captura final](attachments/actividad-02-007770e/T-17-estado-final.png) · [Traza](attachments/actividad-02-007770e/T-17-traza.zip) |
+
+En T-14, la captura recoge el borrador, los cambios pendientes y el aviso de rechazo. La consulta posterior confirmó el título y el cuerpo guardados, con las revisiones `3, 2, 1`. La aserción de edición tras el rechazo sigue pendiente.
+
+![[attachments/actividad-02-007770e/T-14-estado-final.png]]
+
+La captura siguiente corresponde a la página imprimible de la prueba automatizada T-16. Los archivos y capturas de la comprobación manual del equipo conservan sus referencias arriba.
+
+![[attachments/actividad-02-007770e/T-16-pagina-imprimible.png]]
+
+## Paso 9. Revisa los fallos que ya tienen evidencia
+
+### Ejecución de contraste del 13 de diciembre de 2026
+
+Codex ejecutó las pruebas automatizadas por petición del equipo sobre `testing`, commit `007770e`, en Windows con PowerShell, Node.js `26.3.0` y npm `11.16.0`. Cada servidor de prueba usó una copia temporal con su propia SQLite. Esta ejecución se registra aparte de las salidas y capturas que el equipo ya dejó en los pasos anteriores. La impresión manual de T-16 conserva la evidencia del paso 8.
+
+En esa comprobación anterior, las capturas muestran un borrador pendiente, la página de impresión y el Markdown descargado. El directorio `artifacts/test-runs/t-16-manual-38ef4a20/downloads/` contiene el PDF, el HTML y el Markdown guardados por el equipo.
+
+Los nuevos logs están en `artifacts/activity-02-run-007770e/`, desde la raíz del repositorio. Los manifiestos del entorno y las comprobaciones de SQLite están en `artifacts/test-runs/<id>/`.
+
+| Grupo | Comando | Resultado | Registro |
 | --- | --- | --- | --- |
-| T-01 | RF-01 · alta | Integración | Crear dos documentos con títulos y textos distinguibles. La lista contiene sus IDs y abrir cada ID devuelve su propio contenido. |
-| T-02 | RF-02 · alta | Integración | Renombrar y guardar otro cuerpo. Abrir una nueva instancia con la misma base temporal y verificar el nuevo título y Markdown. |
-| T-03 | RF-02 · alta | Integración | Intentar guardar con título vacío o solo espacios. La API rechaza el cambio y conserva el título y cuerpo guardados. |
-| T-04 | RF-03, RF-07, RF-09 · alta | Integración | Borrar B después de crear una revisión y vincular A con B. Al reabrir la base de prueba, B sigue ausente de la lista y de la consulta por ID. Se limpian su historial y sus relaciones y A sigue accesible. |
-| T-05 | RF-05 · media | Unitaria | Entregar al renderizador encabezado, lista, enlace permitido y bloque de código. Comprobar el HTML relevante, sin comparar espacios propios de la librería. |
-| T-06 | RF-05 · alta | Unitaria | Dar al renderizador una etiqueta HTML de ejemplo, como `<em>literal</em>`, y verificar que se muestra como texto. Comprobar también que una URL fuera del conjunto permitido no se convierte en un enlace con destino activo. |
-| T-07 | RF-05, RF-07 · alta | Integración | Enviar un borrador distinto a vista previa. La respuesta lo formatea y una consulta posterior devuelve el contenido guardado y el mismo número de revisiones. |
-| T-08 | RF-06 · alta | Integración | Descargar un documento guardado. La respuesta anuncia una descarga HTML y contiene su título y texto formateado. El borrador de una solicitud previa de renderizado no aparece en la descarga. |
-| T-09 | RF-07 · alta | Integración | Crear, guardar un cambio de texto, repetir el mismo guardado y cambiar solo el título. Verificar que se agrega una revisión por cambio real y que una revisión anterior sigue consultable en lectura. |
-| T-10 | RF-08 · media | Integración | Crear «Apuntes», asignar un documento, consultar el filtro y devolverlo a «Sin carpeta». La ubicación correcta permanece tras recargar o consultar de nuevo. |
-| T-11 | RF-09 · media | Integración | Vincular A con B, renombrar B, volver a abrir la relación y quitarla. El ID sigue apuntando a B durante el cambio de nombre. |
-| T-12 | RF-09 · media | Integración | Intentar repetir A → B, crear A → A y vincular con un destino inexistente. Se rechazan y las relaciones válidas permanecen iguales. |
-| T-13 | RF-04, RF-05 · alta | Interfaz | Escribir un borrador con encabezado y un bloque de código de un lenguaje admitido. Cambiar entre edición, dividido y vista a página completa. Comprobar el formato, el resaltado acordado y que el borrador se conserva al regresar. |
-| T-14 | RF-02 · alta | Interfaz | Guardar con el atajo apropiado para el entorno. Desaparece el estado de cambios pendientes, y al recargar se ve el contenido guardado. Ante un rechazo, el aviso es visible y el texto permanece editable. |
-| T-15 | RF-03 · alta | Interfaz | Cancelar la confirmación y comprobar que el documento sigue visible. Repetir la acción, confirmar y comprobar que desaparece. |
-| T-16 | RF-06, RF-07 · alta | Interfaz | Abrir una revisión anterior, volver al documento activo, editar un borrador y descargar HTML. El archivo corresponde a la última versión guardada y el borrador sigue disponible. |
+| Jest | `npm run test:jest` | 1 aprobado | `jest.log` |
+| Integración HTTP | `npm run test:http` | 10 aprobados (T-01 a T-04, T-07, T-08, T-09a y T-10 a T-12), T-09b fallido y 1 smoke cancelado | `http-local.log` |
+| Autenticación local | `npm run test:http:auth` | T-18 aprobado | `auth-local.log`, `t-18-auth-c79d1d5f/` |
+| Playwright, grupo completo | `npm run test:playwright` | 3 aprobados. T-14 falló en el selector. T-13 y T-16 quedaron bloqueados durante la preparación. | `playwright-local.log`, `playwright-local-report/` |
+| Playwright, repetición focalizada | `npm run test:playwright:editor -- --grep 'T-13 alterna\|T-16 consulta'` | T-13 y T-16 aprobados con la carpeta temporal fuera del repositorio | `playwright-retry-sibling.log`, `playwright-retry-sibling-report/` |
+| Smoke HTTP, repetición focalizada | `node --test tests/integration/http-smoke.test.cjs` | Cancelado al agotar los 120000 ms | `http-smoke-retry.log`, `http-smoke-5c3b2270/server.log` |
 
-T-02 comprueba que otra instancia puede abrir los datos. Si afirmas que hubo un reinicio de proceso, conserva evidencia de dos procesos separados. T-14 puede dividirse en dos casos si preparas el rechazo con un fallo controlado del servidor de pruebas. Para RF-05, agrega un caso de respuestas fuera de orden si implementaste renderizado asíncrono. Retrasa la primera respuesta en el entorno de pruebas, escribe un segundo texto identificable y comprueba que la vista muestra el segundo al terminar ambas peticiones.
+- **T-09b · RF-07.** El PUT idéntico volvió a aumentar el conteo y la última versión de `4` a `5`. El fallo coincide con la salida del paso 6 y se reproduce en `007770e`. T-09a pasó con los cambios reales de título o cuerpo. La aserción fallida está en `tests/integration/revisions.test.cjs:93`. La evidencia de SQLite se guardó en `artifacts/test-runs/t-09b-3b475e4e/checks.jsonl`.
+- **T-14 · RF-02.** El PUT interceptado devolvió `503`. El aviso del editor y `__next-route-announcer__` coincidieron con `getByRole('alert')`. La aserción de la línea 80 detuvo las comprobaciones de edición y persistencia del propio test. La traza y `error-context.md` están en la carpeta de T-14 dentro de `playwright-local-results/`. La captura del estado final muestra el borrador, los cambios pendientes y el aviso. Una consulta posterior a SQLite en modo lectura comparó la nota y el contenido de las revisiones con las respuestas HTTP previas al rechazo. Seguían guardados `T-14 · Versión 2`, su cuerpo y las revisiones `3, 2, 1`. Esta comprobación complementaria consta en `t14-sqlite-final.json`. La capacidad de editar tras el rechazo queda por repetir en Playwright.
+- **Preparación de T-13 y T-16.** La primera corrida local agotó el límite de 180000 ms del fixture `app`. Un intento focalizado apuntó la carpeta temporal dentro del repositorio y la copia se rechazó. Con una carpeta temporal hermana en `F:` ambos pasaron sin cambios en los tests. T-16 produjo el archivo `T-16-version-2.pdf` de 17789 bytes, el HTML y el Markdown de la última versión guardada en `playwright-retry-sibling-results/`.
+- **Smoke HTTP.** El grupo HTTP y la repetición focalizada agotaron el plazo de 120000 ms antes de completar el smoke. En ambos registros se aplicaron las migraciones y se lanzó Next. Esta comprobación queda bloqueada en la revisión de contraste. La captura previa del paso 5 conserva la ejecución en la que sí pasó.
 
-Usa datos distinguibles. Por ejemplo, guarda «Versión uno» y «Versión dos» y deja «Borrador sin guardar» en el editor. Esto facilita comprobar el historial y la exportación sin inferir el resultado a partir de una captura ambigua. La prueba de cambio de documento puede comprobar también las decisiones de conservar, descartar o guardar el borrador si forman parte de la especificación que entregaste.
+Los primeros intentos dentro del entorno aislado tuvieron problemas de arranque. Playwright primero buscó Chromium en un almacén vacío. Al apuntar al navegador instalado, Chromium con ventana se cerró al iniciarse. En autenticación, Turbopack recibió `Access is denied (os error 5)` al renombrar su caché. Las repeticiones usaron el entorno local de Windows y el Chromium instalado. Esos intentos de arranque se conservan aparte en `playwright.log`, `playwright-browser-cache.log` y `auth.log`.
 
-### Paso 1. Prepara el chat con la versión de partida
+La captura del paso 5 muestra el smoke unitario, que ejercita `makeExportFilename`. El commit verificado aún tiene pendientes las pruebas unitarias T-05 y T-06. El caso opcional T-19 tampoco tiene una prueba automatizada en esta revisión. Las comprobaciones HTTP de vista previa y los escenarios de navegador tienen su propia evidencia.
+
+### Prompt 09A · Diagnostica T-09b y T-14
 
 ~~~text
-Trabajaremos en modo chat. Yo proporciono el contexto, apruebo cada paso,
-copio el código generado y ejecuto los comandos. No uses modo agente ni
-edites archivos o ejecutes comandos por tu cuenta.
+Estoy preparando la entrega de la Actividad 02 en la rama testing. Adjunto la salida del paso 6, la de Playwright del paso 8 y la repetición automatizada que figura debajo. Usa la skill human-writing y escribe en español directo.
 
-La línea base del editor es [hash, etiqueta o ZIP]. Usa mis requisitos
-aprobados para definir resultados esperados y el código para localizar
-las rutas, el renderizador, el almacenamiento y la preparación del entorno.
-Si falta un contrato o archivo, pídemelo. Devuelve cada archivo generado
-completo, identificado por su ruta, y deja cada comando pendiente de mi
-ejecución.
+En T-09b repetimos un PUT con el mismo título y cuerpo guardados. SQLite pasó de count=4 y latestVersion=4 a count=5 y latestVersion=5. El requisito RF-07 exige que el historial permanezca intacto. Contrasta el antes y después con tests/integration/revisions.test.cjs y src/app/api/documents/[id]/route.ts. Identifica la operación que explica el cambio.
+
+En T-14 el PUT interceptado devolvió el 503 que preparaba la prueba. La aserción de tests/playwright/editor-flows.spec.cjs se detuvo porque getByRole("alert") encontró tanto el aviso con «T-14 · rechazo controlado del guardado» como __next-route-announcer__. La captura muestra el borrador y el aviso. Adjunto también t14-sqlite-final.json: una consulta posterior en modo lectura confirmó el título, el cuerpo y las tres revisiones guardadas. Indica dónde se detuvo Playwright, qué respalda esa evidencia complementaria y qué sigue pendiente de comprobar al repetir el caso.
+
+Devuélveme una ficha por caso con la aserción, el resultado observado, el origen del problema y el archivo que conviene revisar. Usa el 503 como dato preparado por el test. Deja el parche para el paso 10. Trabajamos en modo chat: te adjunto la evidencia y tú la analizas sin ejecutar comandos.
 ~~~
 
-### Paso 2. Ajusta y aprueba la matriz
+### Prompt 09B · Revisa los tiempos de preparación
 
 ~~~text
-<requisitos>
-[Pega la especificación de la actividad 1, RF-01 a RF-09 y el contrato de
-guardado, borrado, historial y exportación.]
-</requisitos>
-<proyecto>
-[Pega el árbol, manifiesto y archivos que definen el arranque, la API, la
-base y el renderizador. Añade la matriz sugerida o tu versión de la matriz.]
-</proyecto>
+T-13 y T-16 pasaron en la ejecución de cinco casos del paso 8. En la nueva ejecución de la suite completa, ambos dieron «Fixture "app" timeout of 180000ms exceeded during setup». El smoke HTTP también se detuvo antes de responder y tiene un límite de 120000 ms. Adjunto los logs de las dos suites, los run.json, los fixtures, el harness y los resultados de las repeticiones focalizadas. Usa human-writing.
 
-Revisa la matriz con ID, requisito, nivel, prioridad, datos, acción, resultado
-esperado y estado posterior. Prioriza pérdida de datos y errores de versión:
-distingue qué se edita, qué se guarda, qué se registra y qué se descarga.
-Separa los casos unitarios de los que pasan por API, base o navegador. Basa
-las aserciones en el requisito y los puntos de entrada en el código que te
-compartí. Identifica expectativas pendientes de confirmar. Responde con la
-matriz para aprobación.
+Identifica qué llegó a ocurrir entre la copia de dependencias, la migración, el arranque de Next y la primera respuesta HTTP. Dime qué parte quedó sin comprobar y qué demostró la repetición. La carpeta temporal debe quedar fuera del repositorio para que la copia no intente copiarse dentro de sí misma. Si sigue bloqueado, propone un cambio pequeño y medible para el arranque. Mantén las aserciones de los dos casos. Dame el comando focalizado y dime qué salida compartir. Yo ejecuto y registro la comprobación.
 ~~~
 
-**Antes de avanzar**, compara cada expectativa con la especificación. Si el código difiere, registra el posible defecto y conserva el criterio original de la prueba.
+## Paso 10. Pide los cambios en dos intercambios
 
-## 2. Prepara un entorno reproducible
+Guarda el resultado original de cada caso antes de aplicar un cambio. Pide el arreglo de RF-07 y el ajuste del localizador por separado para poder revisar y repetir cada uno con su evidencia.
 
-Para la propuesta Flask y SQLite, puedes usar pytest para las pruebas unitarias y de integración y el cliente de pruebas de Flask para la API. Usa Playwright para los recorridos donde importan las acciones del navegador, la confirmación de borrado o la descarga. Si cambiaste el stack, pide sus equivalentes y conserva las capas y los criterios.
-
-### Paso 3. Genera el entorno y comprueba que está aislado
+### Prompt 10A · Corrige el guardado con el mismo título y cuerpo
 
 ~~~text
-Genera el entorno de pruebas para [sistema, shell, runtime y framework].
-Adjunto la matriz, el manifiesto y los archivos reales de inicialización
-de Flask, configuración de SQLite y renderizado.
+RF-07 falló en T-09b en la línea base 007770e. Con el mismo título y cuerpo, SQLite cambió de {count: 4, latestVersion: 4} a {count: 5, latestVersion: 5}. Adjunto el log, tests/integration/revisions.test.cjs, el handler PUT de src/app/api/documents/[id]/route.ts y AGENTS.md. Usa human-writing para explicar el cambio.
 
-Devuelve configuración, dependencias, fixtures, scripts y README inicial.
-Cada caso debe usar una base temporal independiente y datos distinguibles.
-Para T-02, dos instancias del mismo caso pueden abrir el mismo archivo de
-prueba. El navegador, cuando se use, debe apuntar a una app de pruebas y
-descargar a una carpeta temporal. Incluye una comprobación mínima de
-descubrimiento, ejecución y aislamiento de la base.
+Genera la corrección en el handler. Tras validar la petición y obtener la nota dentro de la transacción, devuelve la nota existente si su título y cuerpo ya coinciden. Conserva sus datos, updatedAt y todas las revisiones. Cuando cambie alguno de esos campos, conserva la actualización y el registro de la revisión en la misma transacción. Mantén el contrato de respuesta, incluida la nota inexistente, y las aserciones actuales de T-09a y T-09b. Consulta la documentación local de Next.js que indique AGENTS.md antes de proponer el código.
 
-Indica qué comandos exactos debo ejecutar desde una copia limpia. Si falta
-un punto de entrada para seleccionar la base de pruebas, explica el problema
-y espera mi decisión antes de proponer cambios en la aplicación.
+Dame el archivo completo, su ruta y los comandos de repetición. Empezaré con npm run test:http:t09 y después correré npm run test:http para revisar también guardado, previsualización y exportación. Yo aplico el cambio, ejecuto las pruebas y guardo el antes y después.
 ~~~
 
-**Antes de avanzar**, instala desde una copia limpia, ejecuta el caso mínimo y verifica que usa una base temporal. Guarda la versión del runtime, el comando y la salida.
-
-## 3. Genera y ejecuta los casos por grupos
-
-### Paso 4. Genera las pruebas de persistencia, borrado e historial
+### Prompt 10B · Ajusta el selector del aviso en T-14
 
 ~~~text
-Mi comprobación del entorno dio [salida real]. Genera T-01 a T-04 y T-09
-según la matriz aprobada. Adjunto rutas o puntos de entrada, esquema,
-archivos de acceso a datos y fixtures vigentes.
+Quiero corregir T-14 en tests/playwright/editor-flows.spec.cjs. El PUT simulado devolvió 503. Playwright encontró dos alertas al evaluar getByRole("alert"): el aviso del editor con «T-14 · rechazo controlado del guardado» y el anunciador de Next.js. Adjunto la traza, el test y src/components/editor/error-toast.tsx. Usa human-writing para explicar el cambio en pocas líneas.
 
-Crea documentos distintos. Comprueba guardado y reapertura con la misma
-base temporal, y que un título inválido no modifica el documento guardado.
-Al borrar, verifica la ausencia por ID, la limpieza de revisiones y vínculos
-y la conservación de otros documentos. Para el historial, comprueba la
-revisión inicial, un cambio de texto, un guardado idéntico, un cambio solo
-de título y la lectura de una revisión anterior.
+Acota el selector al aviso esperado por su rol y su texto, y comprueba que se vea. Conserva el rechazo 503 y las comprobaciones posteriores: campos editables, título y cuerpo del borrador, cambios pendientes, una petición rechazada y estado guardado e historial intactos. Usa un selector que identifique un único aviso por su contenido. El cambio debe quedar en el archivo de prueba.
 
-Devuelve los archivos completos por ruta, los IDs cubiertos y los comandos
-para ejecutar cada grupo. Si usas un código de respuesta, indica también
-qué consulta o comprobación demuestra el efecto en los datos.
+Devuélveme el archivo completo. Yo repetiré npm run test:playwright:editor -- --grep "T-14 guarda" y, si llega al final, correré npm run test:playwright. Si aparece otro fallo, conservaré esa traza y te pasaré la aserción que se detuvo.
 ~~~
 
-**Antes de avanzar**, ejecuta cada grupo. Contrasta el resultado con los casos esperados y revisa que los tests no se apoyen en el orden de ejecución.
+## Paso 11. Repite las pruebas en la revisión de entrega
 
-### Paso 5. Genera las unitarias del renderizador y el resto de integraciones
+Registra la revisión que ejecutes después de aplicar cambios. Corre cada grupo por separado para obtener las cuatro salidas aunque falle un caso. `test:all` encadena comandos con `&&` y deja fuera el grupo independiente de autenticación.
+
+```powershell
+npm run test:jest
+npm run test:http
+npm run test:http:auth
+npm run test:playwright
+```
+
+### Prompt 11 · Cruza la línea base y la repetición
 
 ~~~text
-Genera T-05 a T-08 y T-10 a T-12. Pego el contrato vigente, el renderizador,
-las rutas de vista previa, exportación, carpetas y vínculos, las fixtures y
-los tests ya aprobados.
+Adjunto la ejecución automatizada de la rama testing en 007770e, mis salidas anteriores de los pasos 6 a 8 y, si ya apliqué cambios, el hash y los logs de la repetición. Usa la skill human-writing. Prepara una tabla por caso con requisito, revisión, comando, resultado y referencia al log o captura.
 
-Para T-05 y T-06 llama al renderizador sin servidor ni base. Comprueba la
-estructura esperada y el tratamiento de HTML de entrada y destinos no
-admitidos. Para T-07 y T-08 usa contenidos guardado y borrador distintos.
-Comprueba tanto la salida renderizada como la versión persistida y el
-historial. En carpetas, verifica el filtro y la vuelta a «Sin carpeta».
-En vínculos, verifica persistencia por ID tras renombrar, eliminación y
-rechazo de duplicados, vínculos al propio documento y destinos inexistentes.
+Para T-09 muestra T-09a y T-09b por separado. Registra el conteo y la última versión del PUT idéntico antes y después. Para T-14 indica si la ejecución llegó a comprobar que se conserva el borrador editable y que SQLite quedó igual después del 503. Si solo separamos el selector y falta la repetición, el caso sigue pendiente de verificación.
 
-Devuelve por ruta los archivos completos nuevos o cambiados. Mantén los
-casos aprobados si se comparten archivos. Indica qué prueba corresponde
-a cada ID y los comandos de ejecución.
+Mantén separados los smokes, los casos de aceptación y la evidencia manual de impresión. El smoke unitario llama a makeExportFilename y no cubre T-05 ni T-06. Registra ambos como sin caso automatizado en 007770e. Si T-19 está contemplado, pide confirmar su alcance antes de contarlo. Calcula la cobertura de requisitos solo con casos y criterios identificados. Distingue fallo de aserción, fallo de arranque, comprobación parcial y caso sin ejecutar. Usa los resultados de los logs adjuntos.
 ~~~
 
-**Antes de avanzar**, examina las aserciones importantes. Que el HTML de exportación contenga un encabezado no basta para saber qué versión se descargó. Usa los textos distintos preparados para ese caso y comprueba la persistencia por separado.
+| Caso | Revisión y comando | Esperado | Observado | Evidencia |
+| --- | --- | --- | --- | --- |
+| T-09b · RF-07 | `007770e` · `npm run test:http` | El PUT idéntico conserva la cantidad y versión | Falló. Ambas subieron de `4` a `5`. | `http-local.log` y `t-09b-3b475e4e/checks.jsonl` |
+| T-14 · RF-02 | `007770e` · `npm run test:playwright` | El borrador sigue editable y SQLite queda igual tras el 503 simulado | Falló el selector tras el 503. La comprobación posterior confirmó los datos guardados. Queda por ejecutar la edición posterior al rechazo. | `playwright-local.log`, traza de T-14 y `t14-sqlite-final.json` |
 
-### Paso 6. Genera las pruebas de navegador
+## Paso 12. Redacta el README y el informe
+
+### Prompt 12A · Documenta cómo repetir las pruebas
 
 ~~~text
-Genera T-13 a T-16 con [framework]. Adjunto HTML o plantillas reales, roles
-y etiquetas disponibles, contrato, matriz y arranque de la app de pruebas.
+Escribe el README de pruebas de la Actividad 02. Adjunto package.json, package-lock.json, el harness, la matriz y los logs. Usa human-writing. Identifica 007770e como revisión de la ejecución de contraste y deja espacio para el hash final si todavía no lo tengo.
 
-Comprueba los tres modos, el borrador al volver al editor, el guardado por
-atajo y el resultado tras recargar. Incluye un bloque de código de un
-lenguaje admitido y comprueba el resaltado según el contrato. Prepara un
-rechazo controlado para verificar que el borrador se conserva. Comprueba cancelar y confirmar el
-borrado. Abre una revisión anterior y descarga HTML con un borrador
-pendiente. Inspecciona el archivo descargado y el estado del editor.
-Si cubrimos previsualizaciones fuera de orden, usa respuestas controladas
-para demostrar que prevalece el último texto.
+Incluye cómo instalar las dependencias y Chromium, dónde confirmar que la SQLite está en la copia temporal, los cuatro comandos automatizados por separado y cómo repetir solo T-09b o T-14. Explica dónde quedan los logs, trazas y descargas. Incluye test:playwright:manual en una sección propia para quien quiera reproducir la impresión manual del paso 8. Explica el límite real de test:all si el script sigue igual.
 
-Usa una base temporal por caso, localizadores existentes y esperas que
-comprueben un estado observable. Devuelve tests, configuración, dependencias
-y comandos. Identifica cómo arrancar el servidor de pruebas y dónde guardar
-informes y descargas de la ejecución.
+Dame el README completo. Yo comprobaré los comandos en una copia limpia. Si falta un dato para que alguien repita el trabajo, marca cuál falta. Usa únicamente credenciales ficticias en los ejemplos de autenticación.
 ~~~
 
-**Antes de avanzar**, revisa los selectores a partir de la interfaz real. Ejecuta los escenarios contra el proyecto aislado. Si alguno queda sin automatizar, registra la comprobación manual real por separado de la ejecución automatizada.
-
-### Paso 7. Diagnostica el fallo con salida real
+### Prompt 12B · Redacta el informe para la plantilla
 
 ~~~text
-En [revisión] ejecuté [comando exacto] para [T-XX y RF-XX] desde
-[precondición y datos]. Esperaba [criterio aprobado]. Obtuve
-[salida y resultado real]. Adjunto [traza, test, fixture o archivo de app
-que corresponda].
+Ayúdame a escribir el informe de la Actividad 02 con human-writing. Adjunto la rúbrica, la matriz, las capturas que tomé, las salidas de cada suite y los fragmentos de chat que elegí. Conserva las citas de esos intercambios tal como aparecen.
 
-Clasifica la causa probable como configuración, datos, prueba o aplicación,
-y señala qué evidencia la respalda. Si corresponde cambiar la preparación
-o el test, devuelve el archivo completo y conserva el criterio de negocio.
-Si la app incumple el requisito, documenta el defecto y espera mi decisión
-sobre la corrección. Indica qué caso debo repetir antes de ejecutar la suite.
+Explica qué riesgos priorizamos y cómo comprobamos cada uno. Usa T-09b para documentar el cambio real en SQLite y T-14 para explicar por qué se detuvo la prueba de navegador y qué queda por comprobar. Si adjunto una repetición posterior, cita su revisión y su resultado. Distingue el PDF generado por Chromium en T-16 de la evidencia manual que ya guardé. Vincula los resultados y las cifras con el log, la revisión o la figura correspondiente.
+
+Devuélveme el texto para la plantilla. Deja explícitos los casos sin implementación o con comprobaciones pendientes. Yo reviso el informe y exporto el PDF.
 ~~~
 
-Si decides corregir la app, conserva la evidencia original, pide el cambio en otro intercambio e identifica la revisión corregida. [Prompt de corrección de la actividad 1](../Actividad-01/Guia-Actividad-01.md#paso-8-pide-una-corrección-con-la-evidencia-de-tu-ejecución)
+## Paso 13. Revisa la entrega con una copia limpia
 
-| Interacción | Caso y revisión | Decisión | Evidencia |
-| --- | --- | --- | --- |
-| [I-XX y fecha] | [T-XX, RF-XX e identificador] | [Extracto y archivo afectado] | [Comando, salida y referencia al log] |
+Sigue el README en otra carpeta y guarda la salida de los comandos que ejecutes. Abre el PDF y confirma que cada referencia a una captura o log resuelve desde la entrega.
 
-## 4. Reúne resultados y explica la cobertura
-
-### Paso 8. Cruza la salida de la suite con la matriz
-
-Ejecuta la suite completa en la revisión que entregarás. Registra fecha, entorno, revisión, comando, casos descubiertos, aprobados, fallidos, omitidos y con error según el framework. Conserva la salida y una captura legible. Incluye evidencias de las pruebas de navegador cuando aporten información que el log no muestra.
+### Prompt 13 · Comprueba que la entrega se pueda reproducir
 
 ~~~text
-Te doy [revisión, matriz, nombres de tests, comando y salida de la corrida
-final]. Cruza cada ID con los casos encontrados y devuelve requisito, caso,
-nivel, resultado observado y referencia a la evidencia. Distingue sin
-ejecutar, omitido, con error, fallido y aprobado según lo que conste.
+Adjunto el inventario del repositorio o ZIP, la revisión final, el README, la matriz, el informe y mis salidas de la copia limpia. Revisa la entrega con la consigna y la rúbrica. Usa human-writing. Dime qué debe recibir quien evalúa para repetir los casos y dónde falta una referencia o un archivo.
 
-Cuenta cuántos de los requisitos en alcance tienen al menos un caso
-ejecutado y cuántos tienen todos sus casos previstos ejecutados y aprobados.
-Usa numerador y denominador. Marca lo que quede sin evidencia.
+Contrasta primero T-09b y T-14 con sus logs de línea base y repetición. Revisa también que T-05 y T-06 no se den por cubiertos con el smoke, que T-18 tenga registro propio y que la evidencia manual se identifique por separado. Comprueba que los totales del PDF coincidan con la matriz y los resultados adjuntos.
+
+Devuélveme los ajustes concretos de entrega con su archivo o sección. Usa los resultados que adjunto. Yo haré los cambios finales y comprobaré el PDF.
 ~~~
 
-Si mides cobertura de código, registra herramienta, comando y alcance de archivos, además del porcentaje real. Es una medida distinta de cubrir la especificación. Explica qué riesgos quedaron comprobados y cuáles quedan abiertos, por ejemplo concurrencia de edición o recuperación tras interrupciones, si quedaron fuera del alcance.
+### Entrega
 
-## 5. Prepara el PDF y reproduce la entrega
+- PDF con alcance, resultados, capturas, logs, transcripciones relevantes y conclusiones.
+- Código de pruebas en repositorio o ZIP, con la revisión base identificada, manifiesto y lockfile.
+- README con comandos reproducibles, aislamiento de SQLite y ubicación de resultados.
+- Registros de ejecución generados por nosotros. Si quedan fallos u omisiones, aparecen como tales.
 
-### Paso 9. Genera el README de ejecución
+| Criterio | Puntos | Qué debe poder comprobar quien evalúa |
+| --- | --- | --- |
+| C1. Identificación y prioridad | 2 | Qué riesgos cubre la matriz y por qué tienen esa prioridad. |
+| C2. Comunicación con IA | 2,5 | Qué le pedimos al asistente, qué cambió tras una salida real y qué ejecutamos nosotros. |
+| C3. Cobertura y calidad | 2,5 | Qué requisitos comprueba cada caso, qué resultados espera y cómo aísla sus datos. |
+| C4. Documentación y resultados | 2 | Qué pasó en la revisión ejecutada y dónde está la evidencia de cada resultado. |
+| C5. Organización | 1 | Cómo reproducir el entorno y localizar la suite, dependencias e informe. |
 
-~~~text
-Redacta el README final a partir de [revisión base, revisión de la suite,
-árbol, dependencias y comandos que sí ejecuté con sus resultados].
-
-Incluye cómo obtener la versión base, instalar entorno y dependencias,
-preparar una base temporal, ejecutar un caso y ejecutar toda la suite.
-Para el navegador, agrega la instalación necesaria, el arranque de la app
-de pruebas, la ejecución y la ubicación de informes, trazas o descargas.
-Marca los pasos que aún debo confirmar. Devuelve el README completo.
-~~~
-
-### Paso 10. Organiza el informe con las pruebas reales
-
-~~~text
-Ayúdame con el esquema del informe de la actividad 2. Adjunto la plantilla,
-la matriz final, los resultados y mis interacciones de generación y ajuste.
-
-Organiza el alcance, riesgos, evidencia, resultados y conclusiones.
-Distingue la versión base de la versión ejecutada. Usa mis datos para
-explicar qué comprobamos sobre la persistencia, la vista previa, el
-historial y la exportación. Incluye un ajuste solo si consta en mis
-interacciones. Marca cualquier caso o cifra sin evidencia.
-~~~
-
-1. Completa la plantilla de Word, exporta a PDF y verifica la legibilidad de tablas, figuras y logs. Si adjuntas un HTML exportado, preséntalo como evidencia del editor.
-2. Entrega el código de pruebas en repositorio público o ZIP, con README, dependencias y la app o instrucciones exactas para obtener la revisión base.
-3. Repite el procedimiento desde una carpeta nueva. Comprueba el comando, los casos descubiertos, la ubicación de informes y que la base de la actividad 1 se mantiene separada de los datos de prueba.
-
-## Revisión contra la rúbrica
-
-| Criterio oficial | Puntos | Qué debe poder comprobar quien evalúa |
-| --- | ---: | --- |
-| C1. Identificación y prioridad | 2 | El alcance se apoya en la aplicación de la actividad 1, lleva los mismos IDs y explica el impacto de cada riesgo alto. |
-| C2. Comunicación con IA | 2,5 | Hay extractos de peticiones de entorno, casos y ajustes. Cada ajuste tiene un motivo y una comprobación posterior. |
-| C3. Cobertura y calidad | 2,5 | La matriz enlaza requisitos con casos. Las aserciones validan el comportamiento esperado y cubren escenarios normales y de rechazo. Los datos se aíslan para repetir la suite. |
-| C4. Documentación y resultados | 2 | El PDF cita la ejecución con revisión y comando, presenta capturas y logs, y explica fallos, omisiones o límites observados. |
-| C5. Organización | 1 | El acceso funciona y el README, las dependencias y la revisión probada permiten repetir la ejecución desde una copia limpia. |

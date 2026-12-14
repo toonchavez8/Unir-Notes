@@ -1,0 +1,19 @@
+
+> unir-gen-ai-actividad@0.1.0 test:playwright:editor
+> playwright test --config playwright.config.cjs editor-flows.spec.cjs history-exports.spec.cjs --grep T-13 alterna|T-16 consulta --output artifacts/activity-02-run-007770e/playwright-retry-sibling-results
+
+
+Running 2 tests using 1 worker
+
+(node:45484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-13] SQLite F:\07_Projects\.unir-actividad-02-tmp-007770e\unir-gen-ai-actividad-test-runs\t-13-b08a7901\project\editor.db
+[T-13] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-13-b08a7901
+  ok 1 tests\playwright\editor-flows.spec.cjs:7:1 › T-13 alterna los tres modos y conserva el borrador con JavaScript resaltado (11.6s)
+(node:3576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[T-16] SQLite F:\07_Projects\.unir-actividad-02-tmp-007770e\unir-gen-ai-actividad-test-runs\t-16-7b877450\project\editor.db
+[T-16] Logs F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-16-7b877450
+  ok 2 tests\playwright\history-exports.spec.cjs:11:1 › T-16 consulta una revisión y exporta HTML, Markdown y PDF de la última guardada (14.6s)
+
+  2 passed (5.1m)

@@ -1,0 +1,14 @@
+{
+  "runId": "t-02-67988a33",
+  "temporaryRunDirectory": "C:\\Users\\FoodLovers\\AppData\\Local\\Temp\\unir-gen-ai-actividad-test-runs\\t-02-67988a33",
+  "projectDirectory": "C:\\Users\\FoodLovers\\AppData\\Local\\Temp\\unir-gen-ai-actividad-test-runs\\t-02-67988a33\\project",
+  "databasePath": "C:\\Users\\FoodLovers\\AppData\\Local\\Temp\\unir-gen-ai-actividad-test-runs\\t-02-67988a33\\project\\editor.db",
+  "logPath": "F:\\07_Projects\\unir-gen-ai-actividad\\artifacts\\test-runs\\t-02-67988a33\\server.log",
+  "turbopackRoot": "C:\\Users\\FoodLovers\\AppData\\Local\\Temp\\unir-gen-ai-actividad-test-runs\\t-02-67988a33\\project",
+  "dependencyDirectory": "C:\\Users\\FoodLovers\\AppData\\Local\\Temp\\unir-gen-ai-actividad-test-runs\\t-02-67988a33\\project\\node_modules",
+  "nodeVersion": "v26.3.0",
+  "libuvVersion": "1.52.1",
+  "railwayEnvironmentVariablesRemoved": true,
+  "dotenvFilesCopied": false,
+  "localAuthenticationEnabled": false
+}

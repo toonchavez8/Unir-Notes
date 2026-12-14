@@ -1,0 +1,23 @@
+{
+  "run": "t-14-d036a330",
+  "mode": "SQLite read-only after Playwright stopped",
+  "before": {
+    "title": "T-14 · Versión 2",
+    "body": "# Versión 2 guardada con Control+S",
+    "versions": [
+      3,
+      2,
+      1
+    ]
+  },
+  "after": {
+    "title": "T-14 · Versión 2",
+    "body": "# Versión 2 guardada con Control+S",
+    "versions": [
+      3,
+      2,
+      1
+    ]
+  },
+  "sameDocumentAndRevisionContents": true
+}

@@ -1,0 +1,15 @@
+
+> unir-gen-ai-actividad@0.1.0 test:http:auth
+> node --test tests/auth/http-auth.test.cjs
+
+✔ T-18 autentica editor y API con una credencial local ficticia (196915.9518ms)
+ℹ Artefactos: F:\07_Projects\unir-gen-ai-actividad\artifacts\test-runs\t-18-auth-c79d1d5f
+ℹ SQLite: C:\Users\FoodLovers\AppData\Local\Temp\unir-gen-ai-actividad-test-runs\t-18-auth-c79d1d5f\project\editor.db
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197045.5506
